@@ -19,6 +19,7 @@ import { fmtK } from "@/lib/utils";
 import { ROLE_CONFIGS } from "@/lib/roles";
 import { SalaryRange } from "@/components/charts/salary-range";
 import { SalaryHistogram } from "@/components/charts/salary-histogram";
+import { CollectionNote } from "@/components/charts/collection-note";
 import { SalaryTrendSingle } from "@/components/charts/salary-trend-single";
 import { SalaryDumbbell } from "@/components/charts/salary-dumbbell";
 import { PageHero } from "@/components/layout/page-hero";
@@ -277,6 +278,7 @@ export default async function SalaryPage() {
           ) : (
             <p className="text-xs text-t3 py-10 text-center">Not enough weekly history yet to chart a trend.</p>
           )}
+          {historyWeeks.length > 1 && <CollectionNote />}
           {hasBackfillWeek && (
             <p className="text-[10px] text-t3 mt-3 pt-3 border-t border-b1">
               The week of {BACKFILL_WEEK_START} is excluded: it reflects the pipeline&apos;s initial backfill (588 postings ingested

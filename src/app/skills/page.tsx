@@ -17,6 +17,7 @@ import { api } from "@/lib/api";
 import type { SkillsData, RolesData, SkillCooccurrenceData, SkillMatrixData, SkillHistoryData, EntryLevelSkillShiftData, EntryLevelUniversalSkillsData } from "@/lib/api";
 import { ROLE_CONFIGS } from "@/lib/roles";
 import { SkillBar } from "@/components/charts/skill-bar";
+import { CollectionNote } from "@/components/charts/collection-note";
 import { Sparkline } from "@/components/charts/sparkline";
 import { PageHero } from "@/components/layout/page-hero";
 import { SkillEcosystemCard } from "@/components/illustrations/skill-ecosystem-card";
@@ -243,6 +244,7 @@ export default async function SkillsPage() {
         </div>
 
         {/* Trending */}
+        <div className="mb-3"><CollectionNote /></div>
         <div className="grid sm:grid-cols-2 gap-5 mb-6">
           <div className="bg-s1 rounded-2xl border border-b1 p-6 shadow-card animate-fade-up animate-delay-200">
             <div className="flex items-center gap-2.5 mb-5">

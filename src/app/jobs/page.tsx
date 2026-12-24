@@ -91,6 +91,16 @@ const SOURCE_COLORS: Record<string, string> = {
   test:       "#64748B",
 };
 
+// Adzuna's API terms ask for this wording next to its listings.
+const SOURCE_LABELS: Record<string, string> = {
+  adzuna:            "Jobs by Adzuna",
+  ats_direct:        "Company site",
+  career_pages:      "Company site",
+  specialist_boards: "Job board",
+  recruiter_boards:  "Recruiter",
+  funding_news:      "Company site",
+};
+
 function srcColor(source: string) {
   return SOURCE_COLORS[source.toLowerCase()] ?? "#64748B";
 }
@@ -236,7 +246,8 @@ export default async function JobsPage({ searchParams }: PageProps) {
               </HeroRevealItem>
               <HeroRevealItem>
                 <p className="text-slate-400" style={{ fontSize: "1.1875rem", lineHeight: 1.6, maxWidth: "46ch" }}>
-                  Deduplicated listings from Adzuna, Reed, and specialist boards.
+                  Deduplicated listings from company job boards, Reed, specialist boards and{" "}
+                  <a href="https://www.adzuna.co.uk" target="_blank" rel="noopener noreferrer" className="underline hover:text-t1">Adzuna</a>.
                   Salaries normalised. Visa sponsorship NLP-verified.
                 </p>
               </HeroRevealItem>
@@ -335,7 +346,7 @@ export default async function JobsPage({ searchParams }: PageProps) {
                       className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0"
                       style={{ background: `${sc}20`, color: sc, border: `1px solid ${sc}30` }}
                     >
-                      {job.source}
+                      {SOURCE_LABELS[job.source.toLowerCase()] ?? job.source}
                     </span>
                   </div>
 

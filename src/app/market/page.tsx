@@ -24,6 +24,7 @@ import type {
 import Link from "next/link";
 import { fmt, fmtK, pct } from "@/lib/utils";
 import { MarketTrend } from "@/components/charts/market-trend";
+import { CollectionNote } from "@/components/charts/collection-note";
 import { TrendLine } from "@/components/charts/trend-line";
 import { StatCard } from "@/components/cards/stat-card";
 import { PageHero } from "@/components/layout/page-hero";
@@ -310,6 +311,7 @@ export default async function MarketPage() {
             </p>
           </div>
 
+          {isLiveVelocity && <div className="-mt-3 mb-4"><CollectionNote /></div>}
           {isLiveVelocity ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {velocityItems.map((row, i) => {
