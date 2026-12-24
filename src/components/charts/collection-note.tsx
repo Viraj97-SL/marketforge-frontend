@@ -2,8 +2,8 @@
 export function CollectionNote() {
   return (
     <p className="text-[11px] text-t3 mt-3 leading-relaxed">
-      Job collection was repaired on 24 December 2026 and now reads more company job boards.
-      Changes across that date partly reflect better coverage, not more hiring.
+      From 29 December 2026 we collect from more company job boards.
+      Changes around that date partly reflect better coverage, not more hiring.
     </p>
   );
 }
