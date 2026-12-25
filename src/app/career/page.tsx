@@ -238,7 +238,7 @@ export default function CareerPage() {
     setError(null);
     setReport(null);
 
-    const skillList = skills.split(",").map((s) => s.trim()).filter(Boolean);
+    const skillList = skills.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
     if (skillList.length === 0) {
       setError("Enter at least one skill.");
       setLoading(false);
