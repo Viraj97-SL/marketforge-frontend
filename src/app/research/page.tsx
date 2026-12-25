@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  path: "/research",
-  title: "AI Research Signals & Emerging Tech UK",
-  description:
-    "The AI research trends that matter for UK hiring: rising techniques from arXiv, new model families and what is starting to appear in job postings.",
-});
+// Not indexed: the figures below are written by hand, not collected.
+export const metadata: Metadata = {
+  robots: { index: false, follow: true },
+  ...pageMetadata({
+    path: "/research",
+    title: "AI Research Signals & Emerging Tech UK",
+    description:
+      "AI research topics and how they relate to UK hiring.",
+  }),
+};
 
 import { ExternalLink, Microscope, Zap, TrendingUp, BookOpen, ArrowRight, CheckCircle2, Search, Network, Clock4 } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";

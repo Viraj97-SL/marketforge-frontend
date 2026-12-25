@@ -1,11 +1,12 @@
+import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const JOBS_SEO = {
   path: "/jobs",
   title: "UK AI & ML Jobs",
   description:
     "Browse UK AI, machine learning and data science jobs. Filter by role, work model and visa sponsorship. Updated twice a week.",
-});
+} as const;
 
 import Link from "next/link";
 import {
@@ -193,6 +194,22 @@ function Pagination({
   );
 }
 
+/** The page number from the address; anything that is not a whole number above 0 means page 1. */
+function parsePage(value: string | undefined): number {
+  const page = Number(value);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
+
+// Later pages list different jobs, so each names itself. Filtered views point to the full list.
+export function generateMetadata({ searchParams }: PageProps): Metadata {
+  const page = parsePage(searchParams.page);
+  const isFiltered = Boolean(
+    (searchParams.role && searchParams.role !== "all") || searchParams.work_model || searchParams.visa_only,
+  );
+  if (page === 1 || isFiltered) return pageMetadata(JOBS_SEO);
+  return pageMetadata({ ...JOBS_SEO, path: `/jobs?page=${page}`, title: `${JOBS_SEO.title}, page ${page}` });
+}
+
 interface PageProps {
   searchParams: { role?: string; work_model?: string; visa_only?: string; page?: string };
 }
@@ -201,7 +218,7 @@ export default async function JobsPage({ searchParams }: PageProps) {
   const role      = searchParams.role       ?? "all";
   const workModel = searchParams.work_model ?? "";
   const visaOnly  = searchParams.visa_only  === "true";
-  const page      = Math.max(1, Number(searchParams.page ?? "1"));
+  const page      = parsePage(searchParams.page);
 
   const data   = await getJobs(role, workModel, visaOnly, page);
   const jobs   = data?.jobs  ?? [];

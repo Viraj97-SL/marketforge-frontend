@@ -139,7 +139,7 @@ export default async function SkillsPage() {
       <EditorialBand
         image="/images/skills-taxonomy.avif"
         imageOpacity={0.36}
-        heading="261 skills, extracted three ways."
+        heading="Skills, extracted three ways."
         body="flashtext exact match, then BM25 fuzzy, then SBERT semantic. Each gate cuts false positives the last one let through."
       />
 
@@ -210,7 +210,7 @@ export default async function SkillsPage() {
         image="/images/skills-week.avif"
         imageOpacity={0.40}
         heading="What moved in the last seven days."
-        body="Weekly snapshots, not a rolling average. The week of 2026-09-14 is a single pipeline run."
+        body="Weekly snapshots, not a rolling average."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
