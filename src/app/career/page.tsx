@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import { api, type CareerProfile, type CareerReport, type CVAnalysisReport } from "@/lib/api";
 import { fmtK, pct } from "@/lib/utils";
 import { InlineMarkdown, SimpleMarkdown } from "@/components/ui/simple-markdown";
@@ -192,25 +192,16 @@ function Dropzone({ onFile }: { onFile: (f: File) => void }) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-function buildCareerSteps(jobsTotal: number) {
-  const roleCount = jobsTotal > 0 ? `${jobsTotal.toLocaleString()} live roles` : "live roles";
-  return [
+const CAREER_STEPS = [
     { n: "01", Icon: PenLine,      label: "Enter your skills",  sub: "Paste skills or upload your CV",       accent: "text-accent", bg: "bg-accent/8", border: "border-accent/20", iconBg: "bg-accent/15" },
-    { n: "02", Icon: BarChart2,    label: "Run AI analysis",    sub: `SBERT matches you to ${roleCount}`,    accent: "text-blue",   bg: "bg-blue/8",   border: "border-blue/20",   iconBg: "bg-blue/15"   },
+    { n: "02", Icon: BarChart2,    label: "Run AI analysis",    sub: "SBERT compares you with recent roles", accent: "text-blue",   bg: "bg-blue/8",   border: "border-blue/20",   iconBg: "bg-blue/15"   },
     { n: "03", Icon: ClipboardList,label: "Get your report",    sub: "Score, gaps, 90-day plan",             accent: "text-prp",    bg: "bg-prp/8",    border: "border-prp/20",    iconBg: "bg-prp/15"    },
-  ];
-}
+];
 
 // Main page
 // ═════════════════════════════════════════════════════════════════════════════
 export default function CareerPage() {
   const [activeTab, setActiveTab] = useState<"skills" | "cv">("skills");
-
-  // Live jobs_total for the "SBERT matches you to N live roles" step copy —
-  // fetched client-side since this page isn't a server component.
-  const [jobsTotal, setJobsTotal] = useState(0);
-  useEffect(() => { api.health().then((h) => setJobsTotal(h.jobs_total)).catch(() => {}); }, []);
-  const careerSteps = buildCareerSteps(jobsTotal);
 
   // ── Skills tab state ──────────────────────────────────────────────────────
   const [skills, setSkills]     = useState("");
@@ -315,7 +306,7 @@ export default function CareerPage() {
 
       {/* How it works — 3 steps visual */}
       <div className="grid grid-cols-3 gap-3 mb-8 animate-fade-up animate-delay-50">
-        {careerSteps.map((s, i) => (
+        {CAREER_STEPS.map((s, i) => (
           <div key={s.n} className={`rounded-2xl border p-4 ${s.border} ${s.bg} flex flex-col items-center text-center relative`}>
             {i < 2 && (
               <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 z-10 hidden sm:flex items-center">
@@ -454,12 +445,14 @@ export default function CareerPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="text-lg font-bold text-t1">Market Match Score</h2>
-                    <p className="text-xs text-t2">vs live UK AI job postings (SBERT similarity)</p>
+                    <p className="text-xs text-t2">{hasMatchData
+                        ? `Average similarity between your skills and ${report.market_match_sample_size} recent job titles. Not a share of jobs.`
+                        : "Similarity between your skills and recent job titles"}</p>
                   </div>
                   {hasMatchData && (
                     <div className="text-right">
                       <span className="text-5xl font-black text-accent">{report.market_match_pct.toFixed(0)}</span>
-                      <span className="text-2xl font-bold text-accent">%</span>
+                      <span className="text-2xl font-bold text-accent">/100</span>
                     </div>
                   )}
                 </div>
@@ -737,10 +730,10 @@ export default function CareerPage() {
                     <div className="text-center p-4 rounded-xl bg-s2 border border-b1">
                       {cvReport.market_match_sample_size > 0 ? (
                         <>
-                          <p className="text-3xl font-black text-blue">{cvReport.market_match_pct.toFixed(0)}%</p>
+                          <p className="text-3xl font-black text-blue">{cvReport.market_match_pct.toFixed(0)}/100</p>
                           <p className="text-xs text-t2 mt-1">Market match</p>
                           <p className="text-[10px] text-t3 mt-0.5">
-                            based on {cvReport.market_match_sample_size} postings
+                            similarity to {cvReport.market_match_sample_size} recent job titles
                           </p>
                         </>
                       ) : (
