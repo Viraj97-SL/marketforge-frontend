@@ -144,7 +144,7 @@ export function DashboardMockup({ className = "", jobsTotal, medianSalary, visaR
       {/* Floating badge */}
       <div className="absolute -bottom-3 -right-3 flex items-center gap-1.5 bg-white border border-b1 rounded-xl px-3 py-2 shadow-card-md">
         <span className="w-2 h-2 rounded-full bg-ok animate-pulse" />
-        <span className="text-[10px] font-semibold text-t1">Live · Updated now</span>
+        <span className="text-[10px] font-semibold text-t1">Updated twice a week</span>
       </div>
     </div>
   );

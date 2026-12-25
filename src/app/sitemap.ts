@@ -1,15 +1,10 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE = "https://marketforge.digital";
+// /research is left out while its content is not backed by collected data (see its metadata).
+const PATHS = ["/", "/market", "/jobs", "/skills", "/salary", "/career"];
 
+// No lastModified: we do not track it, and Google stops trusting a date that is always "now".
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: BASE,               lastModified: new Date(), changeFrequency: "daily",  priority: 1.0 },
-    { url: `${BASE}/market`,   lastModified: new Date(), changeFrequency: "daily",  priority: 0.95 },
-    { url: `${BASE}/jobs`,     lastModified: new Date(), changeFrequency: "hourly", priority: 0.9 },
-    { url: `${BASE}/skills`,   lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/salary`,   lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/career`,   lastModified: new Date(), changeFrequency: "weekly", priority: 0.75 },
-    { url: `${BASE}/research`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-  ];
+  return PATHS.map((path) => ({ url: new URL(path, SITE_URL).toString() }));
 }
