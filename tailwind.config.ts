@@ -21,7 +21,8 @@ const config: Config = {
         t3:     "#8E93AB",   // muted text
         // Brand accent — Indigo
         accent: "#4F46E5",   // indigo-600
-        blue:   "#2563EB",   // blue-600
+        // Shades must be listed: a plain string here would replace the whole blue palette.
+        blue:   { DEFAULT: "#2563EB", 300: "#93C5FD", 500: "#3B82F6" },
         ok:     "#059669",   // emerald-600
         warn:   "#D97706",   // amber-600
         err:    "#DC2626",   // red-600

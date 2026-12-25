@@ -1,5 +1,5 @@
 "use client";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { StoryProvider } from "./story-context";
 import { StoryStep } from "./story-step";
 import { StickyVisual } from "./sticky-visual";
@@ -35,7 +35,7 @@ interface MarketStoryProps {
  * and none of them re-renders data already shown elsewhere on the page.
  */
 export function MarketStory(props: MarketStoryProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const emp = props.graduateOutcomes?.employment;
   const qual = props.graduateOutcomes?.computing_qualifiers;
   const topShift = props.skillShift?.shifts?.[0];
@@ -155,6 +155,9 @@ export function MarketStory(props: MarketStoryProps) {
               <h3 className="text-2xl font-semibold mt-3 mb-4 max-w-xl">{s.title}</h3>
               <p className="text-sm leading-relaxed max-w-lg mb-8" style={{ color: "var(--story-text-dim)" }}>{s.body}</p>
               {s.scene}
+              {s.caption && (
+                <p className="text-[11px] leading-relaxed mt-4" style={{ color: "var(--story-text-dim)" }}>{s.caption}</p>
+              )}
             </div>
           ))}
         </div>

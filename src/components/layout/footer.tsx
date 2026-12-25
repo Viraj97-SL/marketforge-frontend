@@ -1,18 +1,16 @@
 import Link from "next/link";
-import { Github, Linkedin, ExternalLink } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 
 const PLATFORM_LINKS = [
   { href: "/market",   label: "Market Overview"   },
   { href: "/skills",   label: "Skill Demand"       },
   { href: "/salary",   label: "Salary Benchmarks"  },
   { href: "/jobs",     label: "Job Board"          },
-  { href: "/research", label: "Research Signals"   },
 ];
 
 const DEV_LINKS = [
   { href: "/career", label: "Career Advisor", external: false },
-  { href: "https://marketforge-backend.railway.app/docs", label: "API Docs", external: true },
-  { href: "https://marketforge-backend.railway.app/api/v1/health", label: "System Health", external: true },
+  { href: "https://marketforge-backend.up.railway.app/api/v1/health", label: "System Health", external: true },
 ];
 
 export function Footer() {
@@ -46,14 +44,6 @@ export function Footer() {
                 className="p-2 rounded-lg border border-b1 text-t2 hover:text-accent hover:border-accent/40 transition-all"
               >
                 <Github className="w-4 h-4" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-b1 text-t2 hover:text-blue hover:border-blue/40 transition-all"
-              >
-                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>

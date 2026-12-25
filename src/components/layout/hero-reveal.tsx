@@ -1,5 +1,5 @@
 "use client";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const container: Variants = {
@@ -14,14 +14,13 @@ const item: Variants = {
 
 /**
  * Hero entrance stagger — label/h1/lede/meta/CTAs animate in on mount,
- * 90ms apart. Under prefers-reduced-motion, children start (and stay) in
- * their final "show" state — no animation runs at all, not just a faster
- * one.
+ * 90ms apart. Under prefers-reduced-motion, .reduced-motion-static
+ * holds children in their final state from the first paint. That is done in
+ * CSS so the server and browser render the same markup.
  */
 export function HeroReveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.div variants={container} initial={reduceMotion ? "show" : "hidden"} animate="show" className={className}>
+    <motion.div variants={container} initial="hidden" animate="show" className={className}>
       {children}
     </motion.div>
   );
@@ -29,7 +28,7 @@ export function HeroReveal({ children, className = "" }: { children: ReactNode; 
 
 export function HeroRevealItem({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div variants={item} className={className}>
+    <motion.div variants={item} className={`reduced-motion-static ${className}`}>
       {children}
     </motion.div>
   );

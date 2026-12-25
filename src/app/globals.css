@@ -90,6 +90,11 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* Framer Motion writes inline styles; these hold the finished state. */
+  .reduced-motion-static {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ── Scrollbar ──────────────────────────────────────────────────── */

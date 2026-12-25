@@ -80,7 +80,7 @@ function buildFeatures(skillsCount: number) {
     { icon: "/images/icons/feature-salary.png",   title: "Salary Benchmarks",         body: "P25/P50/P75 percentiles by role, experience level, and UK region — updated every pipeline run.",           href: "/salary",   accent: "prp"    },
     { icon: "/images/icons/feature-visa.png",     title: "Visa Sponsorship Tracker",  body: "Which companies are licensed Skilled Worker visa sponsors — verified against the GOV.UK register.",         href: "/jobs",     accent: "ok"     },
     { icon: "/images/icons/feature-career.png",   title: "Career Gap Analysis",       body: "Upload your CV. Get a personalised market-match score, skill gap report, and 90-day action plan.",          href: "/career",   accent: "warn"   },
-    { icon: "/images/icons/feature-research.png", title: "Research Signals",          body: "Emerging tech tracked from arXiv, funding announcements, and GitHub trending — before it hits job boards.", href: "/research", accent: "blue"   },
+    { icon: "/images/icons/feature-research.png", title: "Graduate Market Reality",   body: "Official graduate outcomes set against what entry-level AI job ads actually ask for and pay.",                 href: "/market",   accent: "blue"   },
   ] as const;
 }
 
@@ -366,12 +366,12 @@ export default async function HomePage() {
                 persona: "Researchers & Analysts",
                 accent: "text-prp", bg: "bg-prp/8", border: "border-prp/15",
                 points: [
-                  "Track research → job market pipeline",
-                  "See when arXiv papers hit job specs",
-                  "Monitor skill demand over time",
-                  "API access for custom analysis",
+                  "Compare skill demand across role types",
+                  "See which skills appear together",
+                  "Follow rising and declining skills",
+                  "Rank skills by live job count",
                 ],
-                cta: "Research Signals", href: "/research",
+                cta: "Explore Skill Demand", href: "/skills",
               },
             ].map((p) => (
               <div key={p.persona} className={`bg-s1 rounded-2xl border ${p.border} overflow-hidden shadow-card animate-fade-up flex flex-col`}>

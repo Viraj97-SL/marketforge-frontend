@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import {
   Menu, X,
   LayoutDashboard, BarChart2, Layers, Banknote,
-  Briefcase, Sparkles, FlaskConical,
+  Briefcase, Sparkles,
 } from "lucide-react";
 
 const links = [
@@ -16,7 +16,6 @@ const links = [
   { href: "/salary",   label: "Salary",    Icon: Banknote },
   { href: "/jobs",     label: "Job Board", Icon: Briefcase },
   { href: "/career",   label: "Career AI", Icon: Sparkles },
-  { href: "/research", label: "Research",  Icon: FlaskConical },
 ];
 
 export function Nav() {

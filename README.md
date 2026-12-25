@@ -53,7 +53,6 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 | `/salary` | Salary Benchmarks | Salary p25/p50/p75 by role category and experience level; London vs national comparison |
 | `/jobs` | Live Jobs | Paginated job listings with filter by role, work model (remote/hybrid/on-site), and visa sponsorship |
 | `/career` | AI Career Advisor | Two-tab tool: **Skills Analysis** (manual skills input → SBERT + Gemini gap analysis) and **CV Upload & ATS** (PDF/DOCX → deterministic ATS score + ML-ranked gap plan) |
-| `/research` | Research Signals | Emerging tech signals from arXiv and tech blogs; predicted skills 4–8 weeks before job market peak |
 
 ---
 
@@ -204,7 +203,6 @@ marketforge-frontend/
 │   │   ├── salary/            # Salary benchmarks — role × level × location
 │   │   ├── jobs/              # Live job listings — paginated, filterable
 │   │   ├── career/            # CV analyser + skills gap advisor (two-tab)
-│   │   ├── research/          # Research signals — arXiv, emerging skills
 │   │   ├── sitemap.ts         # Dynamic XML sitemap
 │   │   └── robots.ts          # robots.txt
 │   ├── components/
