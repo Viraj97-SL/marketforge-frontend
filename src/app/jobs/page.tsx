@@ -201,7 +201,8 @@ function parsePage(value: string | undefined): number {
 }
 
 // Later pages list different jobs, so each names itself. Filtered views point to the full list.
-export function generateMetadata({ searchParams }: PageProps): Metadata {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const page = parsePage(searchParams.page);
   const isFiltered = Boolean(
     (searchParams.role && searchParams.role !== "all") || searchParams.work_model || searchParams.visa_only,
