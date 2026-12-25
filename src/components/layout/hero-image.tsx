@@ -19,7 +19,7 @@ export function HeroImage({ src, opacity, priority = false }: { src: string; opa
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden" style={{ opacity }} aria-hidden="true">
       <motion.div style={reduceMotion ? undefined : { scale, y }} className="absolute inset-0">
-        <Image src={src} alt="" fill priority={priority} sizes="100vw" className="object-cover" />
+        <Image src={src} alt="" fill preload={priority} fetchPriority={priority ? "high" : undefined} sizes="100vw" className="object-cover" />
       </motion.div>
     </div>
   );

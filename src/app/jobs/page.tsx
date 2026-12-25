@@ -200,10 +200,11 @@ function Pagination({
 }
 
 interface PageProps {
-  searchParams: { role?: string; work_model?: string; visa_only?: string; page?: string };
+  searchParams: Promise<{ role?: string; work_model?: string; visa_only?: string; page?: string }>;
 }
 
-export default async function JobsPage({ searchParams }: PageProps) {
+export default async function JobsPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const role      = searchParams.role       ?? "all";
   const workModel = searchParams.work_model ?? "";
   const visaOnly  = searchParams.visa_only  === "true";
