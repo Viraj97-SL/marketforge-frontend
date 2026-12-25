@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { api, type CareerProfile, type CareerReport, type CVAnalysisReport } from "@/lib/api";
 import { fmtK, pct } from "@/lib/utils";
+import { InlineMarkdown, SimpleMarkdown } from "@/components/ui/simple-markdown";
 import {
   RadarChart, PolarGrid, PolarAngleAxis, Radar,
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
@@ -263,6 +264,9 @@ export default function CareerPage() {
     }
   };
 
+  // With no postings to compare, the API sends placeholder scores
+  const hasMatchData = (report?.market_match_sample_size ?? 0) > 0;
+
   // ── CV submit ─────────────────────────────────────────────────────────────
   const handleCvSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -452,36 +456,46 @@ export default function CareerPage() {
                     <h2 className="text-lg font-bold text-t1">Market Match Score</h2>
                     <p className="text-xs text-t2">vs live UK AI job postings (SBERT similarity)</p>
                   </div>
-                  <div className="text-right">
-                    <span className="text-5xl font-black text-accent">{report.market_match_pct.toFixed(0)}</span>
-                    <span className="text-2xl font-bold text-accent">%</span>
-                  </div>
-                </div>
-                <div className="h-3 rounded-full bg-b1 overflow-hidden mb-3">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-blue via-accent to-ok transition-all duration-1000"
-                    style={{ width: `${report.market_match_pct}%` }}
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-3 mt-4">
-                  {[
-                    { label: "Strong",   value: pct(report.match_distribution.strong),   color: "text-ok" },
-                    { label: "Moderate", value: pct(report.match_distribution.moderate), color: "text-warn" },
-                    { label: "Weak",     value: pct(report.match_distribution.weak),     color: "text-err" },
-                  ].map((d) => (
-                    <div key={d.label} className="text-center p-3 rounded-xl bg-s2 border border-b1">
-                      <p className={`text-xl font-bold ${d.color}`}>{d.value}</p>
-                      <p className="text-xs text-t2">{d.label}</p>
+                  {hasMatchData && (
+                    <div className="text-right">
+                      <span className="text-5xl font-black text-accent">{report.market_match_pct.toFixed(0)}</span>
+                      <span className="text-2xl font-bold text-accent">%</span>
                     </div>
-                  ))}
+                  )}
                 </div>
+                {hasMatchData ? (
+                  <>
+                    <div className="h-3 rounded-full bg-b1 overflow-hidden mb-3">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-blue via-accent to-ok transition-all duration-1000"
+                        style={{ width: `${report.market_match_pct}%` }}
+                      />
+                    </div>
+                    <div className="grid grid-cols-3 gap-3 mt-4">
+                      {[
+                        { label: "Strong",   value: pct(report.match_distribution.strong),   color: "text-ok" },
+                        { label: "Moderate", value: pct(report.match_distribution.moderate), color: "text-warn" },
+                        { label: "Weak",     value: pct(report.match_distribution.weak),     color: "text-err" },
+                      ].map((d) => (
+                        <div key={d.label} className="text-center p-3 rounded-xl bg-s2 border border-b1">
+                          <p className={`text-xl font-bold ${d.color}`}>{d.value}</p>
+                          <p className="text-xs text-t2">{d.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-sm text-t2">Not enough job data to score this yet.</p>
+                )}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-5">
-                <div className="rounded-2xl border border-b1 bg-s1 p-5">
-                  <h3 className="text-sm font-bold text-t1 mb-3">Match Distribution</h3>
-                  <MatchRadar dist={report.match_distribution} />
-                </div>
+                {hasMatchData && (
+                  <div className="rounded-2xl border border-b1 bg-s1 p-5">
+                    <h3 className="text-sm font-bold text-t1 mb-3">Match Distribution</h3>
+                    <MatchRadar dist={report.match_distribution} />
+                  </div>
+                )}
                 <div className="rounded-2xl border border-b1 bg-s1 p-5">
                   <h3 className="text-sm font-bold text-t1 mb-4">Best Sector Fit</h3>
                   <div className="space-y-3">
@@ -489,10 +503,7 @@ export default function CareerPage() {
                       <div key={s.sector}>
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-xs text-t1 font-medium">{s.sector}</span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs text-t2">{pct(s.sponsorship_rate)} visa</span>
-                            <span className="text-xs font-bold text-accent">{s.fit_score.toFixed(0)}%</span>
-                          </div>
+                          <span className="text-xs font-bold text-accent">{s.fit_score.toFixed(0)}%</span>
                         </div>
                         <div className="h-1.5 rounded-full bg-b1 overflow-hidden">
                           <div className="h-full rounded-full bg-gradient-to-r from-accent to-blue" style={{ width: `${s.fit_score}%` }} />
@@ -548,7 +559,7 @@ export default function CareerPage() {
                         <span className="w-6 h-6 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-xs font-bold text-accent shrink-0 mt-0.5">
                           {i + 1}
                         </span>
-                        <p className="text-sm text-t1 leading-relaxed">{step}</p>
+                        <p className="text-sm text-t1 leading-relaxed"><InlineMarkdown text={step} /></p>
                       </div>
                     ))}
                   </div>
@@ -562,7 +573,7 @@ export default function CareerPage() {
                     <h3 className="text-sm font-bold text-t1">Career Intelligence Summary</h3>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue/10 text-blue font-medium">AI-generated</span>
                   </div>
-                  <p className="text-sm text-t2 leading-relaxed whitespace-pre-line">{report.narrative_summary}</p>
+                  <SimpleMarkdown text={report.narrative_summary} />
                 </div>
               )}
             </div>
@@ -816,7 +827,7 @@ export default function CareerPage() {
                     <h3 className="text-sm font-bold text-t1">Career Intelligence Summary</h3>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue/10 text-blue font-medium">AI-generated</span>
                   </div>
-                  <p className="text-sm text-t2 leading-relaxed whitespace-pre-line">{cvReport.narrative_summary}</p>
+                  <SimpleMarkdown text={cvReport.narrative_summary} />
                 </div>
               )}
             </div>

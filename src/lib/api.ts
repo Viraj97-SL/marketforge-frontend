@@ -96,7 +96,7 @@ export interface CareerReport {
   market_match_sample_size: number;
   match_distribution: { strong: number; moderate: number; weak: number };
   top_skill_gaps: { skill: string; market_demand: number; priority: string }[];
-  sector_fit: { sector: string; fit_score: number; sponsorship_rate: number }[];
+  sector_fit: { sector: string; fit_score: number }[];
   salary_expectation: { p25: number | null; p50: number | null; p75: number | null; currency: string };
   action_plan_90d: string[];
   narrative_summary: string;
