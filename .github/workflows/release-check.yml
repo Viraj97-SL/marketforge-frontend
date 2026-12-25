@@ -1,0 +1,29 @@
+name: Release check
+
+# Vercel tells GitHub when a deployment succeeds. The check itself is kept in
+# the backend repository, so both releases test the same things.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-site:
+    name: Live site works
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Viraj97-SL/marketforge-backend
+          ref: master
+          sparse-checkout: scripts/ci
+          persist-credentials: false
+      - name: Check the live API and website
+        run: python3 scripts/ci/release_check.py
