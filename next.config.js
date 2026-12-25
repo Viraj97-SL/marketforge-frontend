@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: false },
-  experimental: { workerThreads: false, cpus: 1 },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 allows only 75 by default; the editorial bands ask for 55.
+    qualities: [55, 75],
   },
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "https://marketforge-backend.railway.app",

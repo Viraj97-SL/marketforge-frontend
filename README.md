@@ -1,8 +1,8 @@
 # MarketForge Frontend
 
-**Next.js 14 Dashboard for UK AI/ML Market Intelligence**
+**Next.js 16 Dashboard for UK AI/ML Market Intelligence**
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/deploy-Vercel-black)](https://vercel.com)
@@ -27,7 +27,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 |---|---|---|
 | [`marketforge-ai`](https://github.com/Viraj97-SL/marketforge-ai) | Core package: 9 agents, LangGraph graphs, ML/NLP pipelines | Installed as git package |
 | [`marketforge-backend`](https://github.com/Viraj97-SL/marketforge-backend) | FastAPI REST API + APScheduler worker | Railway |
-| **`marketforge-frontend`** ← you are here | Next.js 14 dashboard | Vercel |
+| **`marketforge-frontend`** ← you are here | Next.js 16 dashboard | Vercel |
 
 ---
 
@@ -99,12 +99,12 @@ Error states handled:
 
 | Technology | Version | Purpose |
 |---|---|---|
-| **Next.js** | 14.2 | App Router, SSR/SSG, metadata API, sitemap, robots |
+| **Next.js** | 16.5 | App Router, SSR/SSG, metadata API, sitemap, robots |
 | **TypeScript** | 5.4 | Full type safety across all components and API layer |
 | **Tailwind CSS** | 3.4 | Utility-first styling with custom design tokens |
 | **Recharts** | 2.12 | RadarChart (ATS breakdown), BarChart (skill demand), line charts |
 | **Framer Motion** | 11 | Page transitions, staggered animations |
-| **Lucide React** | 0.378 | Icon system |
+| **Lucide React** | 0.469 | Icon system |
 | **SWR** | 2.2.5 | Data fetching with stale-while-revalidate |
 | **Radix UI** | — | Accessible Tabs, Select, Dialog, Tooltip, Slider primitives |
 | **react-fast-marquee** | 1.6.5 | Tech stack logo scroll on home page |
@@ -235,7 +235,7 @@ marketforge-frontend/
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22
 - npm or pnpm
 - `marketforge-backend` running locally at `http://localhost:8000` (or set `NEXT_PUBLIC_API_URL`)
 

@@ -31,27 +31,34 @@ function roleLabel(rc: string): string {
   return ROLE_LABELS[rc] ?? rc.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 }
 
-export default async function SkillsPage() {
-  let skills          = null;
-  let weeklySkills     = null;
-  let trending        = null;
-  let rolesRaw         = null;
-  let cooccurrenceRaw  = null;
-  let skillShiftRaw    = null;
-  let universalSkillsRaw = null;
-  let matrixRaw        = null;
+function valueOrNull<T>(result: PromiseSettledResult<T>): T | null {
+  return result.status === "fulfilled" ? result.value : null;
+}
 
-  const [, , , , , , , , ...roleResults] = await Promise.allSettled([
-    api.skills()                    .then(d => { skills             = d; }),
-    api.weeklySkills()              .then(d => { weeklySkills       = d; }),
-    api.trending(7)                 .then(d => { trending           = d; }),
-    api.roles()                     .then(d => { rolesRaw           = d; }),
-    api.skillCooccurrence(40)       .then(d => { cooccurrenceRaw    = d; }),
-    api.entryLevelSkillShift()      .then(d => { skillShiftRaw      = d; }),
-    api.entryLevelUniversalSkills() .then(d => { universalSkillsRaw = d; }),
-    api.skillMatrix()               .then(d => { matrixRaw          = d; }),
+export default async function SkillsPage() {
+  const [
+    skillsRes, weeklySkillsRes, trendingRes, rolesRes, cooccurrenceRes,
+    skillShiftRes, universalSkillsRes, matrixRes, ...roleResults
+  ] = await Promise.allSettled([
+    api.skills(),
+    api.weeklySkills(),
+    api.trending(7),
+    api.roles(),
+    api.skillCooccurrence(40),
+    api.entryLevelSkillShift(),
+    api.entryLevelUniversalSkills(),
+    api.skillMatrix(),
     ...ROLE_CONFIGS.map(r => api.skills(r.apiSlug)),
   ]);
+
+  const skills             = valueOrNull(skillsRes);
+  const weeklySkills       = valueOrNull(weeklySkillsRes);
+  const trending           = valueOrNull(trendingRes);
+  const rolesRaw           = valueOrNull(rolesRes);
+  const cooccurrenceRaw    = valueOrNull(cooccurrenceRes);
+  const skillShiftRaw      = valueOrNull(skillShiftRes);
+  const universalSkillsRaw = valueOrNull(universalSkillsRes);
+  const matrixRaw          = valueOrNull(matrixRes);
 
   const topSkillsList = Object.entries((skills as any)?.top_skills ?? {})
     .map(([skill, count]) => ({ skill, count: count as number }))
