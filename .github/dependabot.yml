@@ -21,6 +21,15 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/react-dom"
         update-types: ["version-update:semver-major"]
+      # Tailwind 4 needs a migration; the build fails without it.
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
+      # eslint-plugin-react, -import and -jsx-a11y do not support ESLint 10 yet.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # The types must match the Node version in package.json's "engines".
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
