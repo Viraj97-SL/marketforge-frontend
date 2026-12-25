@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI & ML Salary Guide UK 2026",
+export const metadata = pageMetadata({
+  path: "/salary",
+  title: "AI & ML Salary Guide UK",
   description:
-    "UK AI/ML salary benchmarks by role: median, P25–P75 ranges, and remote vs on-site comparisons. Real data from live job postings.",
-  alternates: { canonical: "https://marketforge.digital/salary" },
-  openGraph: {
-    title: "AI & ML Salary Guide UK 2026 | MarketForge AI",
-    description:
-      "Data-driven UK AI/ML salary guide — P25, median, P75 ranges for ML Engineers, Data Scientists, AI Researchers, and more.",
-    url: "https://marketforge.digital/salary",
-  },
-};
+    "UK AI and machine learning salaries by role: median, 25th to 75th percentile, and remote against on-site. Built from the pay stated in job postings.",
+});
 
 import { api } from "@/lib/api";
 import type { SalaryData, SnapshotHistoryData, SalaryBenchmarkData, SalaryHistogramData } from "@/lib/api";
@@ -223,7 +217,7 @@ export default async function SalaryPage() {
         image="/images/salary-stated.avif"
         imageOpacity={0.36}
         heading="Only the postings that name a number."
-        body="798 of the roles tracked state compensation. The rest are excluded rather than estimated."
+        body={`${overallN > 0 ? `${overallN.toLocaleString("en-GB")} of the roles tracked state their pay` : "Only some roles state their pay"}. The rest are excluded rather than estimated.`}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -356,7 +350,7 @@ export default async function SalaryPage() {
         image="/images/salary-regions.avif"
         imageOpacity={0.40}
         heading="London is not the market."
-        body="Manchester at £73k and Bristol at £68k are computed from this run's postings, not from a fixed index."
+        body="City medians are computed from this run's postings, not from a fixed index."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">

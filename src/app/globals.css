@@ -125,7 +125,7 @@ body {
    space went missing before. margin-left sits outside the box, so the
    ::after underline (left:0/right:0, relative to the box itself) still
    starts right at the accent word's first glyph. */
-.hero-accent { position: relative; display: inline-block; margin-left: 0.28em; }
+.hero-accent { position: relative; display: inline-block; }
 .hero-accent::after {
   content: "";
   position: absolute;

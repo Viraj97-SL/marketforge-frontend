@@ -32,7 +32,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-t2 text-sm leading-relaxed max-w-sm mb-4">
-              Autonomous AI agents tracking UK AI/ML job market trends in real-time.
+              Autonomous AI agents tracking UK AI/ML job market trends.
               9 departments, live data, zero manual curation.
             </p>
             <p className="text-xs text-t3 mb-5">
