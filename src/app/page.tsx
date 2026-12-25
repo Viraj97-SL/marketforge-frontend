@@ -369,7 +369,7 @@ export default async function HomePage() {
                   "Compare skill demand across role types",
                   "See which skills appear together",
                   "Follow rising and declining skills",
-                  "Check pay against official statistics",
+                  "Rank skills by live job count",
                 ],
                 cta: "Explore Skill Demand", href: "/skills",
               },

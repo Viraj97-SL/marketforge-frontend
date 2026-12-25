@@ -155,6 +155,9 @@ export function MarketStory(props: MarketStoryProps) {
               <h3 className="text-2xl font-semibold mt-3 mb-4 max-w-xl">{s.title}</h3>
               <p className="text-sm leading-relaxed max-w-lg mb-8" style={{ color: "var(--story-text-dim)" }}>{s.body}</p>
               {s.scene}
+              {s.caption && (
+                <p className="text-[11px] leading-relaxed mt-4" style={{ color: "var(--story-text-dim)" }}>{s.caption}</p>
+              )}
             </div>
           ))}
         </div>
