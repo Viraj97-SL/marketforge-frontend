@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/market",
   title: "UK AI Job Market Overview",
   description:
-    "Live UK AI & ML hiring dashboard: weekly job counts, top skills, salary percentiles, remote rates, and top hiring cities — updated every 5 minutes.",
-  alternates: { canonical: "https://marketforge.digital/market" },
-  openGraph: {
-    title: "UK AI Job Market Overview | MarketForge AI",
-    description:
-      "Weekly snapshot of UK AI/ML hiring: job counts, top skills, salary benchmarks, sponsorship rates, and city-level data.",
-    url: "https://marketforge.digital/market",
-  },
-};
+    "UK AI and machine learning hiring at a glance: job counts, top skills, salary percentiles, remote rates and the cities hiring most. Updated twice a week.",
+});
 
 import { api } from "@/lib/api";
 import type {
@@ -116,7 +110,7 @@ export default async function MarketPage() {
         badge="Live Intelligence"
         title="UK AI Job Market"
         titleAccent="Overview"
-        subtitle="Real-time aggregate view of the UK AI/ML hiring landscape. Data refreshed twice weekly from Adzuna, Reed, and specialist boards."
+        subtitle="Aggregate view of the UK AI/ML hiring landscape. Data refreshed twice weekly from Adzuna, Reed, and specialist boards."
         imageSrc="/images/page-market-hero.avif"
       >
         <div className="flex flex-wrap items-center gap-3">

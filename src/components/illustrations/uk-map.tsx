@@ -244,7 +244,7 @@ export function UKMap({
           <circle cx="16" cy="98" r="3.5" fill={isLive ? "#059669" : "#94A3B8"} />
           <circle cx="16" cy="98" r="6" fill={isLive ? "#059669" : "#94A3B8"} opacity="0.2" />
           <text x="28" y="101.5" fontSize="8.5" fill={isLive ? "#059669" : "#94A3B8"} fontWeight="700"
-            fontFamily="ui-sans-serif,system-ui,sans-serif">{isLive ? "Live · updated weekly" : "Not enough live data yet"}</text>
+            fontFamily="ui-sans-serif,system-ui,sans-serif">{isLive ? "Updated twice a week" : "Not enough live data yet"}</text>
         </g>
 
         {/* Compass */}

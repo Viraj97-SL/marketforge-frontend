@@ -76,7 +76,7 @@ function buildFeatures(skillsCount: number) {
   const skillsLabel = skillsCount > 0 ? `${fmt(skillsCount)} tech skills` : "tech skills";
   return [
     { icon: "/images/icons/feature-scraping.png", title: "AI-Powered Scraping",       body: "9 autonomous agents collect from Adzuna, Reed, and specialist boards. Dedup + NLP validation baked in.", href: "/market",   accent: "accent" },
-    { icon: "/images/icons/feature-skills.png",   title: "Skill Demand Intelligence", body: `Real-time ranking of ${skillsLabel} by job count, co-occurrence, and week-over-week velocity.`,          href: "/skills",   accent: "blue"   },
+    { icon: "/images/icons/feature-skills.png",   title: "Skill Demand Intelligence", body: `Ranking of ${skillsLabel} by job count, co-occurrence, and week-over-week velocity.`,          href: "/skills",   accent: "blue"   },
     { icon: "/images/icons/feature-salary.png",   title: "Salary Benchmarks",         body: "P25/P50/P75 percentiles by role, experience level, and UK region — updated every pipeline run.",           href: "/salary",   accent: "prp"    },
     { icon: "/images/icons/feature-visa.png",     title: "Visa Sponsorship Tracker",  body: "Which companies are licensed Skilled Worker visa sponsors — verified against the GOV.UK register.",         href: "/jobs",     accent: "ok"     },
     { icon: "/images/icons/feature-career.png",   title: "Career Gap Analysis",       body: "Upload your CV. Get a personalised market-match score, skill gap report, and 90-day action plan.",          href: "/career",   accent: "warn"   },
@@ -143,7 +143,7 @@ export default async function HomePage() {
             <HeroRevealItem>
               <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl">
                 9 autonomous AI agents track hiring trends, skill demand, salary benchmarks,
-                and visa sponsorship across the UK AI/ML market — 24/7, zero manual curation.
+                and visa sponsorship across the UK AI/ML market, updated twice a week.
               </p>
             </HeroRevealItem>
             <HeroRevealItem className="flex flex-wrap gap-3">

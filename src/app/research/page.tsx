@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
+// Not indexed: the figures below are written by hand, not collected.
 export const metadata: Metadata = {
-  title: "AI Research Signals & Emerging Tech UK",
-  description:
-    "Track emerging AI research trends relevant to UK hiring: rising techniques from arXiv, new model families, and techniques gaining traction in job postings.",
-  alternates: { canonical: "https://marketforge.digital/research" },
-  openGraph: {
-    title: "AI Research Signals & Emerging Tech | MarketForge AI",
+  robots: { index: false, follow: true },
+  ...pageMetadata({
+    path: "/research",
+    title: "AI Research Signals & Emerging Tech UK",
     description:
-      "Which AI research directions are becoming job requirements? Track the bridge between arXiv and UK AI hiring.",
-    url: "https://marketforge.digital/research",
-  },
+      "AI research topics and how they relate to UK hiring.",
+  }),
 };
 
 import { ExternalLink, Microscope, Zap, TrendingUp, BookOpen, ArrowRight, CheckCircle2, Search, Network, Clock4 } from "lucide-react";

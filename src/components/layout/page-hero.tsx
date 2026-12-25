@@ -62,7 +62,7 @@ export function PageHero({ badge, title, titleAccent, subtitle, imageSrc, childr
             className="font-newsreader font-normal text-white mb-3"
             style={{ fontSize: "clamp(2.75rem, 5.5vw, 4.5rem)", lineHeight: 1.04, letterSpacing: "-0.02em" }}
           >
-            {title}
+            {title}{" "}
             {titleAccent && <span className="hero-accent text-accent">{titleAccent}</span>}
           </h1>
         </HeroRevealItem>
