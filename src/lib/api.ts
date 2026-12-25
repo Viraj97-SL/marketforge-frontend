@@ -182,6 +182,8 @@ export interface CityCount {
 
 export interface CitiesData {
   cities: CityCount[];
+  /** Jobs this week whose advert names a UK city; shares are out of this. */
+  jobs_with_city?: number;
   week_start: string;
 }
 

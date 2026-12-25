@@ -90,6 +90,9 @@ export default async function MarketPage() {
   const cityList: CityCount[] = (citiesRaw as any)?.cities ?? [];
   const cityMax = cityList[0]?.job_count ?? 1;
   const isLiveCities = cityList.length > 0;
+  const jobsWithCity: number = (citiesRaw as any)?.jobs_with_city ?? 0;
+  const cityShare = (jobs: number) => jobsWithCity > 0 ? `${Math.round((jobs / jobsWithCity) * 100)}%` : "";
+  const jobsLabel = (jobs: number) => `${jobs.toLocaleString()} ${jobs === 1 ? "job" : "jobs"}`;
 
   const snap = snapshot as any;
 
@@ -267,9 +270,8 @@ export default async function MarketPage() {
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-xs font-semibold text-t1">{city.city}</span>
                           <div className="flex items-center gap-2 text-[10px]">
-                            <span className="text-accent font-bold">{city.job_count.toLocaleString()}</span>
-                            <span className="text-t3">jobs</span>
-                            <span className="text-t3 font-mono w-8 text-right">{barPct}%</span>
+                            <span className="text-accent font-bold">{jobsLabel(city.job_count)}</span>
+                            <span className="text-t3 font-mono w-8 text-right">{cityShare(city.job_count)}</span>
                           </div>
                         </div>
                         <div className="h-1.5 rounded-full bg-s2 overflow-hidden">
@@ -284,8 +286,9 @@ export default async function MarketPage() {
                 })}
                 {cityList[0] && (
                   <p className="text-[10px] text-t3 mt-4 pt-4 border-t border-b1">
-                    {cityList[0].city} leads UK AI/ML hiring this run with {cityList[0].job_count.toLocaleString()} postings
-                    {cityList[1] ? ` — ${Math.round((cityList[1].job_count / cityList[0].job_count) * 100)}% of that in ${cityList[1].city} next.` : "."}
+                    {cityList[0].city} leads this week with {jobsLabel(cityList[0].job_count)}
+                    {cityList[1] ? `, followed by ${cityList[1].city} with ${jobsLabel(cityList[1].job_count)}.` : "."}
+                    {jobsWithCity > 0 && ` Shares are out of the ${jobsLabel(jobsWithCity)} whose advert names a UK city.`}
                   </p>
                 )}
               </div>
