@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Analytics } from "@vercel/analytics/next";
 
-// Self-hosted via next/font (no Google Fonts runtime request, no CLS from a
-// late-swapping @import). Newsreader is for the editorial band headings
-// (Stage 3) — loaded now so it's cached before that lands.
-const inter = Inter({ subsets: ["latin"], weight: ["300","400","500","600","700","800","900"], variable: "--font-inter", display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-jetbrains-mono", display: "swap" });
-const ibmPlexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400","500","600","700"], variable: "--font-ibm-plex-sans", display: "swap" });
-const newsreader = Newsreader({ subsets: ["latin"], weight: ["400","500"], style: ["normal","italic"], variable: "--font-newsreader", display: "swap" });
+// Self-hosted variable fonts, committed in ./fonts, so builds never call Google Fonts.
+// Weight ranges match what the design uses. Only Inter is preloaded: it is the one
+// family every page shows on its first screen; the others load when a page uses them.
+const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: "300 900", style: "normal", variable: "--font-inter", display: "swap" });
+const jetbrainsMono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "400 600", style: "normal", variable: "--font-jetbrains-mono", display: "swap", preload: false });
+const ibmPlexSans = localFont({ src: "./fonts/ibm-plex-sans-latin-wght-normal.woff2", weight: "400 700", style: "normal", variable: "--font-ibm-plex-sans", display: "swap", preload: false });
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-wght-normal.woff2", weight: "400 500", style: "normal" },
+    { path: "./fonts/newsreader-latin-wght-italic.woff2", weight: "400 500", style: "italic" },
+  ],
+  variable: "--font-newsreader", display: "swap", preload: false, adjustFontFallback: "Times New Roman",
+});
 
 const TITLE = "MarketForge AI: UK AI Job Market Intelligence";
 const DESCRIPTION =
