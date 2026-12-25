@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/salary",
   title: "AI & ML Salary Guide UK 2026",
   description:
-    "UK AI/ML salary benchmarks by role: median, P25–P75 ranges, and remote vs on-site comparisons. Real data from live job postings.",
-  alternates: { canonical: "https://marketforge.digital/salary" },
-  openGraph: {
-    title: "AI & ML Salary Guide UK 2026 | MarketForge AI",
-    description:
-      "Data-driven UK AI/ML salary guide — P25, median, P75 ranges for ML Engineers, Data Scientists, AI Researchers, and more.",
-    url: "https://marketforge.digital/salary",
-  },
-};
+    "UK AI and machine learning salaries by role: median, 25th to 75th percentile, and remote against on-site. Built from the pay stated in job postings.",
+});
 
 import { api } from "@/lib/api";
 import type { SalaryData, SnapshotHistoryData, SalaryBenchmarkData, SalaryHistogramData } from "@/lib/api";

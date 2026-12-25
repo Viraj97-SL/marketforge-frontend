@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Live UK AI & ML Job Board",
+export const metadata = pageMetadata({
+  path: "/jobs",
+  title: "UK AI & ML Jobs",
   description:
-    "Browse live UK AI, ML, and data science job listings — filter by role, location, salary, and visa sponsorship. Updated hourly.",
-  alternates: { canonical: "https://marketforge.digital/jobs" },
-  openGraph: {
-    title: "Live UK AI & ML Job Board | MarketForge AI",
-    description:
-      "Hundreds of live UK AI/ML job listings. Filter by role, salary, location, and visa sponsorship. Find your next AI career move.",
-    url: "https://marketforge.digital/jobs",
-  },
-};
+    "Browse UK AI, machine learning and data science jobs. Filter by role, work model and visa sponsorship. Updated twice a week.",
+});
 
 import Link from "next/link";
 import {

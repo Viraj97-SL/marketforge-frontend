@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI & ML Skills Demand UK",
+export const metadata = pageMetadata({
+  path: "/skills",
+  title: "AI & ML Skills in Demand in the UK",
   description:
-    "Which skills are UK AI employers hiring for right now? All-time rankings by job count, weekly velocity, and role category.",
-  alternates: { canonical: "https://marketforge.digital/skills" },
-  openGraph: {
-    title: "UK AI Skills Demand Rankings | MarketForge AI",
-    description:
-      "UK AI/ML skills demand ranked across our full pipeline history: job postings, role category breakdowns, and week-over-week trends.",
-    url: "https://marketforge.digital/skills",
-  },
-};
+    "The skills UK AI employers ask for most, ranked by job count, with weekly trends and rankings for each role.",
+});
 
 import { api } from "@/lib/api";
 import type { SkillsData, RolesData, SkillCooccurrenceData, SkillMatrixData, SkillHistoryData, EntryLevelSkillShiftData, EntryLevelUniversalSkillsData } from "@/lib/api";
