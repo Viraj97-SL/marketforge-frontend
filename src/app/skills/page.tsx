@@ -267,7 +267,7 @@ export default async function SkillsPage() {
                 </div>
               ))}
               {risingSkills.length === 0 && (
-                <p className="text-xs text-t2 py-8 text-center">Trend data available after 2 pipeline runs</p>
+                <p className="text-xs text-t2 py-8 text-center">No clear change to show. We only compare weeks collected from the same job sources, which starts in the week of 18 January 2027.</p>
               )}
             </div>
           </div>
@@ -292,7 +292,7 @@ export default async function SkillsPage() {
                 </div>
               ))}
               {decliningSkills.length === 0 && (
-                <p className="text-xs text-t2 py-8 text-center">Trend data available after 2 pipeline runs</p>
+                <p className="text-xs text-t2 py-8 text-center">No clear change to show. We only compare weeks collected from the same job sources, which starts in the week of 18 January 2027.</p>
               )}
             </div>
           </div>
