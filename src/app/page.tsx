@@ -12,6 +12,7 @@ import {
   CalendarDays, Bot, ScanSearch, FlagTriangleRight,
 } from "lucide-react";
 import { LogoMarquee }      from "@/components/home/logo-marquee";
+import { UseInClaude } from "@/components/home/use-in-claude";
 import { ContactForm }      from "@/components/home/contact-form";
 import { DashboardMockup } from "@/components/illustrations/dashboard-mockup";
 import { PipelineFlow }    from "@/components/illustrations/pipeline-flow";
@@ -402,6 +403,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <UseInClaude />
 
       <ChapterOpener
         image="/images/home-closing.avif"
