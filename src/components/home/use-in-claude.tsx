@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 
 const CONNECTOR_URL = "https://marketforge-backend.up.railway.app/mcp";
-const PLUGIN_URL = "https://github.com/Viraj97-SL/marketforge-claude";
+const PLUGIN_URL = "https://github.com/Viraj97-SL/marketforge-ai/tree/main/claude-plugin";
 const EXAMPLES = [
   "What does the UK market look like for MLOps engineers?",
   "I know Python, SQL and Docker. What should I learn next to become a data engineer?",
