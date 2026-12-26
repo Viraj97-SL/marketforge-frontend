@@ -6,6 +6,7 @@ const PLATFORM_LINKS = [
   { href: "/skills",   label: "Skill Demand"       },
   { href: "/salary",   label: "Salary Benchmarks"  },
   { href: "/jobs",     label: "Job Board"          },
+  { href: "/research", label: "Research Topics"    },
 ];
 
 const DEV_LINKS = [

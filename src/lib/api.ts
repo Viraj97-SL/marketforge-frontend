@@ -175,6 +175,25 @@ export interface HiringVelocityData {
   velocity: HiringVelocityItem[];
 }
 
+export interface ResearchPaper {
+  title: string;
+  link: string;
+  published: string;
+  ai_summary: string | null;
+}
+
+export interface ResearchTopic {
+  topic: string;
+  adverts: number;
+  papers: ResearchPaper[];
+}
+
+export interface ResearchData {
+  topics: ResearchTopic[];
+  advert_window_days: number;
+  papers_checked_on: string | null;
+}
+
 export interface CityCount {
   city: string;
   job_count: number;
@@ -343,6 +362,7 @@ export const api = {
   salaryBenchmark: () => get<SalaryBenchmarkData>("/api/v1/market/external/salary-benchmark"),
   salaryHistogram: () => get<SalaryHistogramData>("/api/v1/market/salary-histogram"),
   graduateOutcomes: () => get<GraduateOutcomesData>("/api/v1/market/external/graduate-outcomes"),
+  research: () => get<ResearchData>("/api/v1/market/research"),
   entryLevelSkillShift: () => get<EntryLevelSkillShiftData>("/api/v1/market/entry-level/skill-shift"),
   entryLevelUniversalSkills: () => get<EntryLevelUniversalSkillsData>("/api/v1/market/entry-level/universal-skills"),
   entryLevelCompanyMix: () => get<EntryLevelCompanyMixData>("/api/v1/market/entry-level/company-mix"),
