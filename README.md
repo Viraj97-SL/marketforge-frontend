@@ -28,7 +28,6 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 | [`marketforge-ai`](https://github.com/Viraj97-SL/marketforge-ai) | Core package: 9 agents, LangGraph graphs, ML/NLP pipelines | Installed as git package |
 | [`marketforge-backend`](https://github.com/Viraj97-SL/marketforge-backend) | FastAPI REST API + APScheduler worker | Railway |
 | **`marketforge-frontend`** ← you are here | Next.js 16 dashboard | Vercel |
-| [`marketforge-claude`](https://github.com/Viraj97-SL/marketforge-claude) | Claude plugin for the market data | Installed from GitHub |
 
 ---
 

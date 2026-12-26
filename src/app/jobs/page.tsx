@@ -57,7 +57,7 @@ async function getJobs(
   page = 1,
 ): Promise<JobsResponse | null> {
   try {
-    const params = new URLSearchParams({ page: String(page), page_size: "30" });
+    const params = new URLSearchParams({ page: String(page), page_size: "30", status: "open" });
     if (role && role !== "all") params.set("role_category", role);
     if (work_model)             params.set("work_model", work_model);
     if (visa_only)              params.set("visa_only", "true");
@@ -259,16 +259,16 @@ export default async function JobsPage(props: PageProps) {
               </HeroRevealItem>
               <HeroRevealItem>
                 <p className="text-slate-400" style={{ fontSize: "1.1875rem", lineHeight: 1.6, maxWidth: "46ch" }}>
-                  Deduplicated listings from company job boards, Reed, specialist boards and{" "}
+                  Roles advertised in the last 60 days, from company job boards, Reed, specialist boards and{" "}
                   <a href="https://www.adzuna.co.uk" target="_blank" rel="noopener noreferrer" className="underline hover:text-t1">Adzuna</a>.
-                  Salaries normalised. Visa sponsorship NLP-verified.
+                  A role that an employer takes off its own job board is removed here.
                 </p>
               </HeroRevealItem>
             </div>
             {/* Live stats chips */}
             <HeroRevealItem className="flex flex-wrap gap-3 max-w-full lg:max-w-md lg:justify-end shrink-0">
               {[
-                { Icon: Briefcase,  label: "Roles indexed",     value: hasJobs ? total.toLocaleString() : "—",          accent: "text-indigo-300", bg: "bg-indigo-500/15", border: "border-indigo-500/25" },
+                { Icon: Briefcase,  label: "Open roles",        value: hasJobs ? total.toLocaleString() : "—",          accent: "text-indigo-300", bg: "bg-indigo-500/15", border: "border-indigo-500/25" },
                 { Icon: Globe,      label: "Remote this page",  value: hasJobs ? `${remoteCount} / ${jobs.length}` : "—", accent: "text-emerald-300", bg: "bg-emerald-500/15", border: "border-emerald-500/25" },
                 { Icon: BadgeCheck, label: "Visa sponsor",      value: hasJobs ? `${visaCount} listed` : "—",             accent: "text-violet-300",  bg: "bg-violet-500/15", border: "border-violet-500/25" },
                 { Icon: DollarSign, label: "With salary",       value: hasJobs ? `${withSalary} / ${jobs.length}` : "—",  accent: "text-blue-300",   bg: "bg-blue-500/15", border: "border-blue-500/25" },
