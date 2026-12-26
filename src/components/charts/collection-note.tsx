@@ -2,7 +2,7 @@
 export function CollectionNote() {
   return (
     <p className="text-[11px] text-t3 mt-3 leading-relaxed">
-      From 29 December 2026 we collect from more company job boards.
+      From 25 December 2026 we collect from more company job boards.
       Changes around that date partly reflect better coverage, not more hiring.
     </p>
   );
