@@ -9,7 +9,7 @@
 ![Recharts](https://img.shields.io/badge/Recharts-2.12-green)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-pink)
 
-> Live at **[marketforge.digital](https://marketforge.digital)**
+> Live at **[www.marketforge.digital](https://www.marketforge.digital)**
 
 ---
 
@@ -21,17 +21,26 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 
 ---
 
-## Three-Repo Architecture
+## Repositories
 
 | Repo | Role | Deployed on |
 |---|---|---|
 | [`marketforge-ai`](https://github.com/Viraj97-SL/marketforge-ai) | Core package: 9 agents, LangGraph graphs, ML/NLP pipelines | Installed as git package |
 | [`marketforge-backend`](https://github.com/Viraj97-SL/marketforge-backend) | FastAPI REST API + APScheduler worker | Railway |
 | **`marketforge-frontend`** ← you are here | Next.js 16 dashboard | Vercel |
+| [`marketforge-claude`](https://github.com/Viraj97-SL/marketforge-claude) | Claude plugin for the market data | Installed from GitHub |
 
 ---
 
 ## Recent Updates
+
+### 2026-12-26 — Maintenance release
+
+- Next.js 16 and React 19. Fonts are served from this site.
+- New `/research` page: recent papers on topics that UK adverts name. The home page explains how to use the figures in Claude.
+- Figures say what they mean: match scores are similarity, cities are shares of jobs with a city, and rising and cooling lists explain why they are empty until 18 January 2027.
+- Search engines get one address, `https://www.marketforge.digital`.
+- A content security policy is sent in report-only mode. CI checks types, lint, build, dependencies and secrets, and a release check calls the live site.
 
 ### 2026-09-02 — Graduate-reality scrollytelling narrative on `/market`
 
@@ -53,6 +62,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 | `/salary` | Salary Benchmarks | Salary p25/p50/p75 by role category and experience level; London vs national comparison |
 | `/jobs` | Live Jobs | Paginated job listings with filter by role, work model (remote/hybrid/on-site), and visa sponsorship |
 | `/career` | AI Career Advisor | Two-tab tool: **Skills Analysis** (manual skills input → SBERT + Gemini gap analysis) and **CV Upload & ATS** (PDF/DOCX → deterministic ATS score + ML-ranked gap plan) |
+| `/research` | Research | Recent arXiv papers on topics that UK adverts name, with a one-sentence AI summary |
 
 ---
 
@@ -156,7 +166,7 @@ export const api = {
   salary:       (role?, level?, location?) => get<SalaryData>("/api/v1/market/salary"),
   trending:     (days?) => get<TrendingData>("/api/v1/market/trending"),
   jobs:         (opts?) => get<JobsResponse>("/api/v1/jobs"),
-  analyseCareer: async (profile) => ...,  // POST with 10 req/min rate limit
+  analyseCareer: async (profile) => ...,  // POST, 5 a minute and 20 a day
   analyseCV:    async (file, role, consent) => ...,  // POST multipart, 3/hour, 90s timeout
 };
 ```
@@ -169,7 +179,7 @@ Market data endpoints use Next.js `{ next: { revalidate: 300 } }` for 5-minute I
 
 Pages use Next.js App Router's `Metadata` API with full Open Graph and Twitter card support:
 
-- `metadataBase`: `https://marketforge.digital`
+- `metadataBase`: `https://www.marketforge.digital`, set in `src/lib/seo.ts`
 - Dynamic `sitemap.ts` listing all routes with priorities and change frequencies
 - `robots.ts` — allows all crawlers
 - Keywords targeting: "AI jobs UK", "ML salary benchmark", "data science hiring", "visa sponsorship UK tech", etc.
@@ -185,6 +195,9 @@ Configured in `vercel.json` for all routes:
 "X-Content-Type-Options": "nosniff"
 "X-Frame-Options": "DENY"
 "X-XSS-Protection": "1; mode=block"
+"Referrer-Policy": "strict-origin-when-cross-origin"
+"Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+"Content-Security-Policy-Report-Only": "default-src 'self'; …"
 ```
 
 ---
@@ -203,6 +216,7 @@ marketforge-frontend/
 │   │   ├── salary/            # Salary benchmarks — role × level × location
 │   │   ├── jobs/              # Live job listings — paginated, filterable
 │   │   ├── career/            # CV analyser + skills gap advisor (two-tab)
+│   │   ├── research/          # Recent papers on topics that adverts name
 │   │   ├── sitemap.ts         # Dynamic XML sitemap
 │   │   └── robots.ts          # robots.txt
 │   ├── components/
@@ -266,7 +280,7 @@ npm run lint     # ESLint
 
 ## Vercel Deployment
 
-The frontend deploys automatically to Vercel on every push to `main`. No manual steps required after initial setup.
+The frontend deploys automatically to Vercel on every push to `master`. No manual steps required after initial setup.
 
 **Required Vercel environment variable:**
 

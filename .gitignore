@@ -13,3 +13,6 @@ dist/
 
 # Claude Code private context — never commit
 CLAUDE.md
+
+# Written by every type check
+*.tsbuildinfo
