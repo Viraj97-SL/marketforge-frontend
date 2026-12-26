@@ -7,34 +7,12 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
-    # Major Next and React upgrades are planned work, not a weekly update.
+    # Major versions are planned work, not a weekly update. Known reasons to wait:
+    # Tailwind 4 needs a migration, and tailwind-merge 3 is made for it. eslint-config-next
+    # does not accept TypeScript 7 yet, and its plugins do not support ESLint 10.
+    # The Node types must match "engines" in package.json. Security updates still come.
     ignore:
-      - dependency-name: next
-        update-types: ["version-update:semver-major"]
-      - dependency-name: eslint-config-next
-        update-types: ["version-update:semver-major"]
-      - dependency-name: react
-        update-types: ["version-update:semver-major"]
-      - dependency-name: react-dom
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react-dom"
-        update-types: ["version-update:semver-major"]
-      # Tailwind 4 needs a migration; the build fails without it.
-      - dependency-name: tailwindcss
-        update-types: ["version-update:semver-major"]
-      # eslint-plugin-react, -import and -jsx-a11y do not support ESLint 10 yet.
-      - dependency-name: eslint
-        update-types: ["version-update:semver-major"]
-      # The types must match the Node version in package.json's "engines".
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      # eslint-config-next does not accept TypeScript 7 yet.
-      - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
-      # Version 3 is for Tailwind 4.
-      - dependency-name: tailwind-merge
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
