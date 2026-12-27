@@ -35,7 +35,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 
 ### 2026-12-27 — Overview as a scroll film, Market dot story
 
-- Overview: the same sections and text, with a different scroll movement for each (`components/scroll-film/`, `app/scroll-film.css`). Photos and videos are listed in one file, `film-media-list.ts`.
+- Overview: the same sections and text, with a different scroll movement for each (`components/scroll-film/`, `app/scroll-film.css`). Photos and videos are listed in one file, `film-media-list.ts`. Videos load only when they come on screen, have no sound, and can be paused from the opening screen.
 - Market: "One dot, one job advert" replaces the five-act story (`components/market-dots/`). Every sentence is written from live figures, and a step whose figures are missing is left out.
 - With reduced motion set, both pages show their finished state.
 

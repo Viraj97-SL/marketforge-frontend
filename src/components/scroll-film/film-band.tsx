@@ -9,7 +9,7 @@ export type BandMove = "columns" | "blocks" | "travel" | "drive";
 
 const COLUMN_COUNT = 7;
 /** The travelling picture is wider than the screen; the same widths are in scroll-film.css. */
-const TRAVEL_SIZES = "(max-width: 1023px) 260vw, 150vw";
+const TRAVEL_SIZES = "(max-width: 1023px) 260vw, 125vw";
 const GRID_WIDE = { columns: 14, rows: 8 };
 const GRID_PHONE = { columns: 8, rows: 14 };
 const BLOCK_COUNT = GRID_WIDE.columns * GRID_WIDE.rows;

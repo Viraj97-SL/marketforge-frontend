@@ -15,7 +15,7 @@
 .film a:focus-visible, .film button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* ── Opening screen: slow push in ───────────────────────────────── */
-.film-hero { min-height: 100svh; overflow: hidden; background: var(--film-dark); }
+.film-hero { min-height: calc(100svh - 3.5rem); /* minus the header */ overflow: hidden; background: var(--film-dark); }
 .film-hero-picture { position: absolute; inset: 0; }
 .film-hero-picture > img, .film-hero-picture > video {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -78,11 +78,12 @@
 .film-band-blocks .film-band-text { opacity: var(--text, 1); }
 
 /* Sorting hall: travel along the belt */
-.film-band-travel .film-picture { right: auto; width: 150vw; transform: translateX(calc(var(--travel, 0) * -50vw)); }
+.film-band-travel .film-picture { right: auto; width: 125vw; transform: translateX(calc(var(--travel, 0) * -25vw)); }
 .film-band-travel .film-band-text > * { transform: translateX(calc((1 - var(--text, 1)) * 70vw)); }
 
 /* Road: drive forward, the heading comes from the horizon */
 .film-band-drive .film-picture > * { transform-origin: 50% 52%; transform: scale(calc(1 + var(--travel, 0) * 0.5)); }
+.film-band-drive .film-picture::after { background: linear-gradient(#0E142099, #0E1420A6 55%, #0E142066); }
 .film-band-drive .film-pin { align-items: center; }
 .film-band-drive .film-band-text {
   padding-bottom: 38svh; text-align: center; transform-origin: 50% 62%;
@@ -126,7 +127,7 @@
 .film-closing { position: relative; background: var(--film-dark); clip-path: inset(calc((1 - var(--p, 1)) * 14%) calc((1 - var(--p, 1)) * 20%)); }
 .film-closing > img, .film-closing > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 main:has(> .film) + footer { margin-top: 0; }
-.film-closing-shade { position: absolute; inset: 0; background: linear-gradient(#0E142080, #0E1420C9); }
+.film-closing-shade { position: absolute; inset: 0; background: linear-gradient(#0E142066, #0E142099); }
 
 @media (max-width: 1023px) {
   .film-band { height: 200svh; }
