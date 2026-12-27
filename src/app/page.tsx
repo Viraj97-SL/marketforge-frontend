@@ -130,10 +130,10 @@ export default async function HomePage() {
         <div className="film-hero-shade" />
         <FilmPauseButton />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 w-full grid lg:grid-cols-2 gap-16 items-center">
+        <div className="film-hero-content relative max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-2 gap-16 items-center">
           <HeroReveal>
             <HeroRevealItem>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/25 bg-[#0d0f26]/65 text-xs font-semibold text-white mb-8">
+              <div className="film-hero-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/25 bg-[#0d0f26]/65 text-xs font-semibold text-white">
                 <span className="live-dot" />
                 Live data · Updated twice weekly
               </div>
@@ -145,7 +145,7 @@ export default async function HomePage() {
               </h1>
             </HeroRevealItem>
             <HeroRevealItem>
-              <p className="text-[#DADFEA] text-lg leading-relaxed mb-10 max-w-xl">
+              <p className="film-hero-lead text-[#DADFEA] text-lg leading-relaxed max-w-xl">
                 9 autonomous AI agents track hiring trends, skill demand, salary benchmarks,
                 and visa sponsorship across the UK AI/ML market, updated twice a week.
               </p>
