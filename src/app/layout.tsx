@@ -11,7 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 // family every page shows on its first screen; the others load when a page uses them.
 const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: "300 900", style: "normal", variable: "--font-inter", display: "swap" });
 const jetbrainsMono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "400 600", style: "normal", variable: "--font-jetbrains-mono", display: "swap", preload: false });
-const ibmPlexSans = localFont({ src: "./fonts/ibm-plex-sans-latin-wght-normal.woff2", weight: "400 700", style: "normal", variable: "--font-ibm-plex-sans", display: "swap", preload: false });
+const schibstedGrotesk = localFont({ src: "./fonts/schibsted-grotesk-latin-wght-normal.woff2", weight: "400 900", style: "normal", variable: "--font-schibsted-grotesk", display: "swap", preload: false });
 const newsreader = localFont({
   src: [
     { path: "./fonts/newsreader-latin-wght-normal.woff2", weight: "400 500", style: "normal" },
@@ -76,7 +76,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable} ${newsreader.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${jetbrainsMono.variable} ${schibstedGrotesk.variable} ${newsreader.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -7,7 +7,7 @@ and loaded with `next/font/local` in `../layout.tsx`. Builds need no network acc
 |---|---|---|
 | Inter | `@fontsource-variable/inter@5.3.2` | 300–900 |
 | JetBrains Mono | `@fontsource-variable/jetbrains-mono@5.3.1` | 400–600 |
-| IBM Plex Sans | `@fontsource-variable/ibm-plex-sans@5.3.1` | 400–700 |
+| Schibsted Grotesk | `@fontsource-variable/schibsted-grotesk@6.0.0` | 400–700 |
 | Newsreader (normal, italic) | `@fontsource-variable/newsreader@5.3.1` | 400–500 |
 
 Each family is under the SIL Open Font License 1.1: see the `*-OFL.txt` files.

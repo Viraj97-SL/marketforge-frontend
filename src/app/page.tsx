@@ -1,3 +1,4 @@
+import "./scroll-film.css";
 import Link from "next/link";
 import Image from "next/image";
 import { api } from "@/lib/api";
@@ -16,9 +17,12 @@ import { UseInClaude } from "@/components/home/use-in-claude";
 import { ContactForm }      from "@/components/home/contact-form";
 import { DashboardMockup } from "@/components/illustrations/dashboard-mockup";
 import { PipelineFlow }    from "@/components/illustrations/pipeline-flow";
-import { ChapterOpener }   from "@/components/ui/chapter-opener";
 import { MaskIcon }        from "@/components/ui/mask-icon";
-import { HeroImage }       from "@/components/layout/hero-image";
+import { FilmBand }        from "@/components/scroll-film/film-band";
+import { FilmMedia, FilmPauseButton } from "@/components/scroll-film/film-media";
+import { FILM_MEDIA }      from "@/components/scroll-film/film-media-list";
+import { PhotoWipe, type WipeFrom } from "@/components/scroll-film/photo-wipe";
+import { ScrollProgress }  from "@/components/scroll-film/scroll-progress";
 import { HeroReveal, HeroRevealItem } from "@/components/layout/hero-reveal";
 
 // ─── Hero right-side stats grid ───────────────────────────────────────────────
@@ -42,15 +46,15 @@ function HeroStats({ jobsTotal, medianSalary, skillsCount, visaRate, statusOk, f
   return (
     <div className="grid grid-cols-2 gap-3">
       {stats.map((s) => (
-        <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5">
-          <p className="text-xs text-slate-400 mb-2">{s.label}</p>
+        <div key={s.label} className="rounded-2xl border border-white/10 bg-[#0E1420]/70 backdrop-blur-sm p-5">
+          <p className="text-xs text-[#DADFEA] mb-2">{s.label}</p>
           <p className={`text-3xl font-black ${s.accent}`}>{s.value}</p>
-          {"sub" in s && s.sub && <p className="text-[10px] text-slate-500 mt-1">{s.sub}</p>}
+          {"sub" in s && s.sub && <p className="text-[10px] text-[#DADFEA] mt-1">{s.sub}</p>}
         </div>
       ))}
-      <div className="col-span-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 flex items-center gap-2">
+      <div className="col-span-2 rounded-xl border border-white/10 bg-[#0E1420]/70 px-4 py-2.5 flex items-center gap-2">
         <span className={`w-2 h-2 rounded-full ${statusOk ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`} />
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-[#DADFEA]">
           {statusOk
             ? `Pipeline active · data ${freshness != null ? `${Math.round(freshness)}h` : ""} fresh`
             : "Pipeline running…"}
@@ -65,24 +69,25 @@ function HeroStats({ jobsTotal, medianSalary, skillsCount, visaRate, statusOk, f
 // so Tailwind's static scanner can find it — `text-${accent}` would silently
 // fail to generate the class at build time.
 const ACCENT_STYLES = {
-  accent: { text: "text-accent", groupText: "group-hover:text-accent", iconBg: "bg-accent/10", iconBorder: "border-accent/25", wash: "from-accent/[0.07]", ring: "group-hover:shadow-[0_0_0_1px_rgba(79,70,229,0.25),0_12px_28px_-8px_rgba(79,70,229,0.35)]" },
-  blue:   { text: "text-blue",   groupText: "group-hover:text-blue",   iconBg: "bg-blue/10",   iconBorder: "border-blue/25",   wash: "from-blue/[0.07]",   ring: "group-hover:shadow-[0_0_0_1px_rgba(37,99,235,0.25),0_12px_28px_-8px_rgba(37,99,235,0.35)]" },
-  prp:    { text: "text-prp",    groupText: "group-hover:text-prp",    iconBg: "bg-prp/10",    iconBorder: "border-prp/25",    wash: "from-prp/[0.07]",    ring: "group-hover:shadow-[0_0_0_1px_rgba(124,58,237,0.25),0_12px_28px_-8px_rgba(124,58,237,0.35)]" },
-  ok:     { text: "text-ok",     groupText: "group-hover:text-ok",     iconBg: "bg-ok/10",     iconBorder: "border-ok/25",     wash: "from-ok/[0.07]",     ring: "group-hover:shadow-[0_0_0_1px_rgba(5,150,105,0.25),0_12px_28px_-8px_rgba(5,150,105,0.35)]" },
-  warn:   { text: "text-warn",   groupText: "group-hover:text-warn",   iconBg: "bg-warn/10",   iconBorder: "border-warn/25",   wash: "from-warn/[0.07]",   ring: "group-hover:shadow-[0_0_0_1px_rgba(217,119,6,0.25),0_12px_28px_-8px_rgba(217,119,6,0.35)]" },
+  accent: { text: "text-accent", groupText: "group-hover:text-accent" },
+  blue:   { text: "text-blue",   groupText: "group-hover:text-blue" },
+  prp:    { text: "text-prp",    groupText: "group-hover:text-prp" },
+  ok:     { text: "text-ok",     groupText: "group-hover:text-ok" },
+  warn:   { text: "text-warn",   groupText: "group-hover:text-warn" },
 } as const;
 
 // `body` for the skills card is a template, not a literal — see FEATURES(skillsCount) below.
 function buildFeatures(skillsCount: number) {
   const skillsLabel = skillsCount > 0 ? `${fmt(skillsCount)} tech skills` : "tech skills";
-  return [
-    { icon: "/images/icons/feature-scraping.png", title: "AI-Powered Scraping",       body: "9 autonomous agents collect from Adzuna, Reed, and specialist boards. Dedup + NLP validation baked in.", href: "/market",   accent: "accent" },
-    { icon: "/images/icons/feature-skills.png",   title: "Skill Demand Intelligence", body: `Ranking of ${skillsLabel} by job count, co-occurrence, and week-over-week velocity.`,          href: "/skills",   accent: "blue"   },
-    { icon: "/images/icons/feature-salary.png",   title: "Salary Benchmarks",         body: "P25/P50/P75 percentiles by role, experience level, and UK region — updated every pipeline run.",           href: "/salary",   accent: "prp"    },
-    { icon: "/images/icons/feature-visa.png",     title: "Visa Sponsorship Tracker",  body: "Which companies are licensed Skilled Worker visa sponsors — verified against the GOV.UK register.",         href: "/jobs",     accent: "ok"     },
-    { icon: "/images/icons/feature-career.png",   title: "Career Gap Analysis",       body: "Upload your CV. Get a personalised market-match score, skill gap report, and 90-day action plan.",          href: "/career",   accent: "warn"   },
-    { icon: "/images/icons/feature-research.png", title: "Graduate Market Reality",   body: "Official graduate outcomes set against what entry-level AI job ads actually ask for and pay.",                 href: "/market",   accent: "blue"   },
-  ] as const;
+  const features = [
+    { icon: "/images/icons/feature-scraping.png", title: "AI-Powered Scraping",       body: "9 autonomous agents collect from Adzuna, Reed, and specialist boards. Dedup + NLP validation baked in.", href: "/market",   accent: "accent", media: FILM_MEDIA.cardScraping, wipe: "left", span: "sm:col-span-2" },
+    { icon: "/images/icons/feature-skills.png",   title: "Skill Demand Intelligence", body: `Ranking of ${skillsLabel} by job count, co-occurrence, and week-over-week velocity.`,          href: "/skills",   accent: "blue", media: FILM_MEDIA.cardSkills, wipe: "bottom", span: "" },
+    { icon: "/images/icons/feature-salary.png",   title: "Salary Benchmarks",         body: "P25/P50/P75 percentiles by role, experience level, and UK region — updated every pipeline run.",           href: "/salary",   accent: "prp", media: FILM_MEDIA.cardSalary, wipe: "top", span: "" },
+    { icon: "/images/icons/feature-visa.png",     title: "Visa Sponsorship Tracker",  body: "Which companies are licensed Skilled Worker visa sponsors — verified against the GOV.UK register.",         href: "/jobs",     accent: "ok", media: FILM_MEDIA.cardVisa, wipe: "right", span: "lg:col-span-2" },
+    { icon: "/images/icons/feature-career.png",   title: "Career Gap Analysis",       body: "Upload your CV. Get a personalised market-match score, skill gap report, and 90-day action plan.",          href: "/career",   accent: "warn", media: FILM_MEDIA.cardCareer, wipe: "centre", span: "lg:col-span-2" },
+    { icon: "/images/icons/feature-research.png", title: "Graduate Market Reality",   body: "Official graduate outcomes set against what entry-level AI job ads actually ask for and pay.",                 href: "/market",   accent: "blue", media: FILM_MEDIA.cardGraduate, wipe: "middle", span: "" },
+  ] as const satisfies readonly { wipe: WipeFrom; [key: string]: unknown }[];
+  return features;
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -114,35 +119,33 @@ export default async function HomePage() {
   const FEATURES = buildFeatures(skillsCount);
 
   return (
-    <div className="pt-14 overflow-x-hidden">
+    <div className="film pt-14 overflow-x-clip">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section
-        className="relative min-h-[88vh] flex items-center"
-        style={{ background: "linear-gradient(135deg, #141329 0%, #1E293B 60%, #141329 100%)" }}
-      >
-        {/* City of London skyline at dawn — gradient protects left text */}
-        <HeroImage src="/images/hero.avif" opacity={0.18} priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/70 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+      <section className="film-hero relative flex items-center">
+        {/* City of London skyline at dawn; the shade keeps the text on the left readable */}
+        <ScrollProgress className="film-hero-picture" start={0} distance={1} linear>
+          <FilmMedia media={FILM_MEDIA.hero} priority />
+        </ScrollProgress>
+        <div className="film-hero-shade" />
+        <FilmPauseButton />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 w-full grid lg:grid-cols-2 gap-16 items-center">
           <HeroReveal>
             <HeroRevealItem>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-xs font-semibold text-accent mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/25 bg-[#0d0f26]/65 text-xs font-semibold text-white mb-8">
                 <span className="live-dot" />
                 Live data · Updated twice weekly
               </div>
             </HeroRevealItem>
             <HeroRevealItem>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6 text-white">
+              <h1 className="mb-6 text-white">
                 UK AI Job Market<br />
-                <span className="hero-accent text-accent">Intelligence</span>
+                <span className="hero-accent">Intelligence</span>
               </h1>
             </HeroRevealItem>
             <HeroRevealItem>
-              <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl">
+              <p className="text-[#DADFEA] text-lg leading-relaxed mb-10 max-w-xl">
                 9 autonomous AI agents track hiring trends, skill demand, salary benchmarks,
                 and visa sponsorship across the UK AI/ML market, updated twice a week.
               </p>
@@ -165,11 +168,11 @@ export default async function HomePage() {
       {/* ── Logo Cloud ────────────────────────────────────────────────────── */}
       <LogoMarquee />
 
-      <ChapterOpener
-        image="/images/home-provenance.avif"
+      <FilmBand
+        move="columns"
+        media={FILM_MEDIA.bandPostings}
         heading="Real postings. Not surveys."
         sentence="Every listing in this market gets scraped, structured, and ranked — not estimated."
-        imageOpacity={0.34}
       />
 
       {/* ── Dashboard preview ─────────────────────────────────────────────── */}
@@ -179,7 +182,7 @@ export default async function HomePage() {
           {/* Left copy */}
           <div>
             <p className="section-label mb-3">Live dashboard</p>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-t1 mb-5 leading-tight">
+            <h2 className="text-t1 mb-5">
               See exactly what&apos;s moving
               <br />
               <span className="text-accent">in UK AI hiring</span>
@@ -210,7 +213,7 @@ export default async function HomePage() {
           </div>
 
           {/* Right — mockup */}
-          <div className="animate-fade-up animate-delay-200">
+          <ScrollProgress className="film-stand" distance={0.62}>
             <DashboardMockup
               jobsTotal={jobsTotal}
               medianSalary={medianSalary}
@@ -218,59 +221,54 @@ export default async function HomePage() {
               topSkills={Object.entries(skillsData?.top_skills ?? {}).map(([skill, count]) => ({ skill, count: count as number })).sort((a, b) => b.count - a.count).slice(0, 6)}
               cities={cities.slice(0, 4)}
             />
-          </div>
+          </ScrollProgress>
         </div>
         </div>
       </section>
 
-      <ChapterOpener
-        image="/images/home-capabilities.avif"
+      <FilmBand
+        move="blocks"
+        media={FILM_MEDIA.bandMap}
         heading="Built to map the whole market."
         sentence="Skills, salaries, sponsorship, and signals — one system, laid out block by block."
-        imageOpacity={0.42}
       />
 
       {/* ── Features ──────────────────────────────────────────────────────── */}
       <section className="bg-s2 border-y border-b1 section-pad">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-14">
+          <div className="mb-14">
             <p className="section-label mb-3">Platform capabilities</p>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-t1 mb-5">
+            <h2 className="text-t1 mb-5">
               Everything you need to navigate
               <br />
               <span className="text-accent">the UK AI job market</span>
             </h2>
-            <p className="text-t2 max-w-lg mx-auto leading-relaxed text-sm">
+            <p className="text-t2 max-w-lg leading-relaxed text-sm">
               From raw job postings to actionable career intelligence — all derived from live data,
               zero manual curation, zero guesswork.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {FEATURES.map((f, i) => {
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-14">
+            {FEATURES.map((f) => {
               const s = ACCENT_STYLES[f.accent];
               return (
-                <Link
-                  key={f.title}
-                  href={f.href}
-                  className={`group relative overflow-hidden bg-s1 rounded-2xl border border-b1 shadow-card animate-fade-up flex flex-col
-                    transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent ${s.ring}
-                    ${i === 0 ? "sm:col-span-2 p-8 justify-center" : "p-6"}`}
-                  style={{ animationDelay: `${i * 80}ms` }}
-                >
-                  {/* Corner colour wash — subtle, per-card identity */}
-                  <div className={`absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gradient-to-br ${s.wash} to-transparent pointer-events-none`} />
-
-                  <div className={`relative w-11 h-11 rounded-xl ${s.iconBg} border ${s.iconBorder} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
-                    <MaskIcon src={f.icon} size={i === 0 ? 24 : 20} className={s.text} />
+                <Link key={f.title} href={f.href} className={`group flex flex-col ${f.span}`}>
+                  <div className="relative mb-4">
+                    <PhotoWipe from={f.wipe}>
+                      <FilmMedia media={f.media} sizes="(max-width: 640px) 100vw, 66vw" />
+                    </PhotoWipe>
+                    <div className="absolute left-3.5 bottom-3.5 w-11 h-11 rounded-xl bg-white flex items-center justify-center">
+                      <MaskIcon src={f.icon} size={20} className={s.text} />
+                    </div>
                   </div>
-                  <div className="relative flex items-start justify-between">
-                    <h3 className={`font-bold text-t1 mb-2 ${s.groupText} transition-colors flex-1 ${i === 0 ? "text-xl sm:text-2xl" : "text-sm"}`}>
+                  <div className="flex items-start justify-between">
+                    <h3 className={`font-newsreader text-[1.875rem] leading-[1.1] text-t1 mb-2 ${s.groupText} transition-colors flex-1`}>
                       {f.title}
                     </h3>
-                    <ChevronRight className={`w-4 h-4 text-t3 ${s.groupText} transition-all shrink-0 mt-1 group-hover:translate-x-0.5`} />
+                    <ChevronRight className={`w-4 h-4 text-t3 ${s.groupText} transition-all shrink-0 mt-2 group-hover:translate-x-0.5`} />
                   </div>
-                  <p className={`relative text-t2 leading-relaxed ${i === 0 ? "text-sm max-w-lg" : "text-xs"}`}>{f.body}</p>
+                  <p className="text-t2 text-[0.9375rem] leading-relaxed max-w-[34em]">{f.body}</p>
                 </Link>
               );
             })}
@@ -278,11 +276,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <ChapterOpener
-        image="/images/home-pipeline.avif"
+      <FilmBand
+        move="travel"
+        media={FILM_MEDIA.bandSorting}
         heading="Every posting gets sorted, not skimmed."
         sentence="A fully automated pipeline moves each job from raw listing to structured intelligence."
-        imageOpacity={0.38}
       />
 
       {/* ── How it works — with pipeline illustration ──────────────────────── */}
@@ -290,7 +288,7 @@ export default async function HomePage() {
        <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <p className="section-label mb-3">How it works</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-t1 mb-4">
+          <h2 className="text-t1 mb-4">
             From job boards to actionable insight
           </h2>
           <p className="text-t2 text-sm max-w-md mx-auto">
@@ -299,9 +297,9 @@ export default async function HomePage() {
         </div>
 
         {/* Pipeline flow illustration */}
-        <div className="bg-s1 rounded-2xl border border-b1 p-6 sm:p-8 shadow-card mb-10 animate-fade-up animate-delay-100">
+        <ScrollProgress className="film-steps bg-s1 rounded-2xl border border-b1 p-6 sm:p-8 shadow-card mb-10" start={0.88} distance={0.5} linear>
           <PipelineFlow variant="horizontal" />
-        </div>
+        </ScrollProgress>
 
         {/* 3 quality pillars */}
         <div className="grid sm:grid-cols-3 gap-5">
@@ -328,12 +326,12 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
             <p className="section-label mb-3">Built for</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-t1">
+            <h2 className="text-t1">
               Everyone navigating UK AI careers
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-5">
+          <ScrollProgress className="film-deal grid sm:grid-cols-3 gap-5" start={0.95} distance={0.55}>
             {[
               {
                 icon: GraduationCap,
@@ -375,7 +373,7 @@ export default async function HomePage() {
                 cta: "Explore Skill Demand", href: "/skills",
               },
             ].map((p) => (
-              <div key={p.persona} className={`bg-s1 rounded-2xl border ${p.border} overflow-hidden shadow-card animate-fade-up flex flex-col`}>
+              <div key={p.persona} className={`bg-s1 rounded-2xl border ${p.border} overflow-hidden shadow-card flex flex-col`}>
                 {/* 4:3 photo header, icon badge for quick recognition */}
                 <div className="relative w-full aspect-[4/3]">
                   <Image src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
@@ -400,17 +398,17 @@ export default async function HomePage() {
                 </div>
               </div>
             ))}
-          </div>
+          </ScrollProgress>
         </div>
       </section>
 
       <UseInClaude />
 
-      <ChapterOpener
-        image="/images/home-closing.avif"
+      <FilmBand
+        move="drive"
+        media={FILM_MEDIA.bandRoad}
         heading="The road to your next move."
         sentence="The road to your next move starts with real market data, not guesswork."
-        imageOpacity={0.44}
       />
 
       {/* ── Contact ───────────────────────────────────────────────────────── */}
@@ -419,7 +417,7 @@ export default async function HomePage() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
             <p className="section-label mb-3">Contact us</p>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-t1 mb-5 leading-tight">
+            <h2 className="text-t1 mb-5">
               Let&apos;s talk about<br />
               <span className="text-accent">UK AI market data</span>
             </h2>
@@ -455,18 +453,16 @@ export default async function HomePage() {
       </section>
 
       {/* ── CTA band ──────────────────────────────────────────────────────── */}
-      <section className="section-pad">
-       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative rounded-3xl overflow-hidden p-12 sm:p-20 text-center"
-          style={{ background: "linear-gradient(135deg, #4F46E5 0%, #2563EB 100%)" }}>
-          <div className="absolute inset-0 opacity-[0.06] pointer-events-none"
-            style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+      <section className="pt-[clamp(5rem,9vw,7.5rem)]">
+        <ScrollProgress className="film-closing px-6 py-36 text-center" distance={0.75}>
+          <FilmMedia media={FILM_MEDIA.closing} />
+          <div className="film-closing-shade" />
           <div className="relative">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-semibold text-white mb-6">
               <Sparkles className="w-3.5 h-3.5" />
               Free · No sign-up required
             </div>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+            <h2 className="text-white mb-5">
               Know exactly where you stand<br />in the UK AI market
             </h2>
             <p className="text-indigo-100 mb-10 max-w-lg mx-auto leading-relaxed text-sm">
@@ -482,8 +478,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
-        </div>
+        </ScrollProgress>
       </section>
 
     </div>

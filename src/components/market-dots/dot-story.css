@@ -1,0 +1,44 @@
+/* The Market page's dot story. The dot colours are also in dot-stage.tsx (canvas). */
+.dots {
+  --dots-ink: var(--hero-ink);
+  --dots-dim: #B5B4D0;
+  --dots-link: #A9A3FF;
+  --dots-hot: #FFC65C;
+  --dots-side: clamp(1.25rem, 4vw, 4rem);
+  --dots-nav: 56px;
+  background: var(--hero); color: var(--dots-ink);
+  font: 400 1.1875rem/1.55 var(--font-schibsted-grotesk), system-ui, sans-serif;
+}
+.dots-intro { padding: clamp(3rem, 8vw, 6.875rem) var(--dots-side) 1.25rem; }
+.dots-intro h2 { max-width: 11em; font-size: clamp(2.625rem, 6.4vw, 6.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.dots-intro p { margin-top: 1.375rem; max-width: 34em; font-size: 1.3125rem; }
+.dots-intro a { color: var(--dots-link); text-decoration: underline; }
+.dots-intro a:hover { color: var(--dots-ink); }
+.dots-intro a:focus-visible { outline: 3px solid var(--dots-hot); outline-offset: 3px; }
+.dots-body { position: relative; display: grid; grid-template-columns: minmax(300px, 0.62fr) 1fr; }
+.dots-stage { position: sticky; top: var(--dots-nav); grid-area: 1 / 2; height: calc(100svh - var(--dots-nav)); }
+/* Nothing to show until the script has drawn it. */
+.dots-stage:not(.is-ready) { visibility: hidden; }
+.dots-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dots-steps { grid-area: 1 / 1; padding-left: var(--dots-side); }
+.dots-step { min-height: 100svh; max-width: 25em; display: flex; flex-direction: column; justify-content: center; }
+.dots-step h3 { font-size: clamp(1.875rem, 3vw, 3rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+.dots-step p { margin-top: 1rem; }
+.dots-step small { display: block; margin-top: 1rem; font-size: 1rem; color: var(--dots-dim); }
+.dots b { color: var(--dots-hot); font-weight: 650; }
+.dots-label { position: absolute; font-size: 1rem; line-height: 1.25; white-space: nowrap; animation: dotsIn 0.35s 0.55s both; }
+.dots-centre { text-align: center; }
+.dots-highlight { color: var(--dots-hot); }
+.dots-quiet { color: var(--dots-dim); }
+.dots-label b { color: inherit; }
+.dots-marker { position: absolute; width: 2px; background: var(--dots-hot); animation: dotsIn 0.35s 0.7s both; }
+@keyframes dotsIn { from { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .dots-body { display: block; }
+  .dots-stage { z-index: 1; height: 50svh; background: var(--hero); border-bottom: 1px solid #FFFFFF24; }
+  .dots-steps { padding: 0 1.25rem; }
+  .dots-step { min-height: 78svh; justify-content: flex-start; padding-top: 2.5rem; }
+  .dots-label { font-size: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dots-label, .dots-marker { animation: none; } }

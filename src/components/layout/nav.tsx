@@ -34,7 +34,7 @@ export function Nav() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-white/98 backdrop-blur-sm border-b border-b1 shadow-sm"
+          ? "bg-white/95 backdrop-blur-sm border-b border-b1 shadow-sm"
           : "bg-white border-b border-b1"
       )}
     >
