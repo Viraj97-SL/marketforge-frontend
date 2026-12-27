@@ -11,8 +11,8 @@ import { api } from "@/lib/api";
 import type {
   HiringVelocityItem, CityCount, VacancyTrendData,
   SalaryBenchmarkData,
-  GraduateOutcomesData, EntryLevelSkillShiftData,
-  EntryLevelUniversalSkillsData, EntryLevelCompanyMixData, SalaryData,
+  GraduateOutcomesData, SalaryData, SalaryHistogramData, SponsorVerificationData,
+  CitiesData, SnapshotData,
   SnapshotHistoryData,
 } from "@/lib/api";
 import Link from "next/link";
@@ -23,7 +23,8 @@ import { TrendLine } from "@/components/charts/trend-line";
 import { StatCard } from "@/components/cards/stat-card";
 import { PageHero } from "@/components/layout/page-hero";
 import { UKMap } from "@/components/illustrations/uk-map";
-import { MarketStory } from "@/components/market-story/market-story";
+import { DotStory } from "@/components/market-dots/dot-story";
+import { buildDotStory } from "@/components/market-dots/story-data";
 import {
   BarChart3, TrendingUp, TrendingDown, DollarSign,
   Globe, Activity, Clock, Sparkles, MapPin, ArrowRight, LineChart,
@@ -50,10 +51,11 @@ export default async function MarketPage() {
   let vacancyTrendRaw = null;
   let salaryBenchRaw  = null;
   let graduateOutcomesRaw = null;
-  let skillShiftRaw       = null;
-  let universalSkillsRaw  = null;
-  let entryCompanyMixRaw  = null;
   let juniorSalaryRaw     = null;
+  let seniorSalaryRaw     = null;
+  let leadSalaryRaw       = null;
+  let histogramRaw        = null;
+  let sponsorsRaw         = null;
   let snapshotHistoryRaw  = null;
 
   await Promise.allSettled([
@@ -65,10 +67,11 @@ export default async function MarketPage() {
     api.vacancyTrend()      .then(d => { vacancyTrendRaw = d; }),
     api.salaryBenchmark()   .then(d => { salaryBenchRaw  = d; }),
     api.graduateOutcomes()  .then(d => { graduateOutcomesRaw = d; }),
-    api.entryLevelSkillShift()      .then(d => { skillShiftRaw      = d; }),
-    api.entryLevelUniversalSkills() .then(d => { universalSkillsRaw = d; }),
-    api.entryLevelCompanyMix()      .then(d => { entryCompanyMixRaw = d; }),
     api.salary("all", "junior", "all") .then(d => { juniorSalaryRaw = d; }),
+    api.salary("all", "senior", "all") .then(d => { seniorSalaryRaw = d; }),
+    api.salary("all", "lead", "all")   .then(d => { leadSalaryRaw = d; }),
+    api.salaryHistogram()     .then(d => { histogramRaw = d; }),
+    api.sponsorVerification() .then(d => { sponsorsRaw  = d; }),
     api.snapshotHistory(26) .then(d => { snapshotHistoryRaw = d; }),
   ]);
 
@@ -99,12 +102,20 @@ export default async function MarketPage() {
   const salaryBenchmark = salaryBenchRaw as SalaryBenchmarkData | null;
   const asheBenchmark = salaryBenchmark?.benchmarks?.[0] ?? null;
 
-  const graduateOutcomes = graduateOutcomesRaw as GraduateOutcomesData | null;
-  const skillShift = skillShiftRaw as EntryLevelSkillShiftData | null;
-  const universalSkills = universalSkillsRaw as EntryLevelUniversalSkillsData | null;
-  const entryCompanyMix = entryCompanyMixRaw as EntryLevelCompanyMixData | null;
-  const juniorSalary = juniorSalaryRaw as SalaryData | null;
   const snapshotHistory = snapshotHistoryRaw as SnapshotHistoryData | null;
+
+  const storySteps = buildDotStory({
+    snapshot:  snapshot as SnapshotData | null,
+    history:   snapshotHistory,
+    cities:    citiesRaw as CitiesData | null,
+    histogram: histogramRaw as SalaryHistogramData | null,
+    benchmark: asheBenchmark,
+    junior:    juniorSalaryRaw as SalaryData | null,
+    senior:    seniorSalaryRaw as SalaryData | null,
+    lead:      leadSalaryRaw as SalaryData | null,
+    graduates: graduateOutcomesRaw as GraduateOutcomesData | null,
+    sponsors:  sponsorsRaw as SponsorVerificationData | null,
+  });
 
   return (
     <div className="pt-14">
@@ -147,7 +158,7 @@ export default async function MarketPage() {
           <StatCard
             label="Median Salary"
             value={fmtK(snap?.salary_p50)}
-            sub="50th percentile"
+            sub="Latest weekly snapshot"
             icon={DollarSign}
             accent="blue"
             delay={80}
@@ -155,7 +166,7 @@ export default async function MarketPage() {
           <StatCard
             label="Sponsorship Rate"
             value={pct(snap?.sponsorship_rate)}
-            sub="of AI roles"
+            sub="of adverts mention it"
             icon={Globe}
             accent="purple"
             delay={160}
@@ -172,20 +183,13 @@ export default async function MarketPage() {
 
       </div>
 
-      {/* Graduate-reality narrative — full-bleed, same family as the heroes */}
-      <MarketStory
-        graduateOutcomes={graduateOutcomes}
-        skillShift={skillShift}
-        universalSkills={universalSkills}
-        entryCompanyMix={entryCompanyMix}
-        juniorSalaryP25={juniorSalary?.salary_p25 ?? null}
-        asheBenchmark={asheBenchmark}
-      />
+      {/* One dot per advert, written from the live figures */}
+      <DotStory steps={storySteps} skipTo="#breakdown" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
 
         {/* Full breakdown */}
-        <div className="flex items-center gap-3 mb-6 mt-10">
+        <div id="breakdown" className="flex items-center gap-3 mb-6 mt-10 scroll-mt-20">
           <div className="h-px flex-1 bg-b1" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-t3">Full breakdown</span>
           <div className="h-px flex-1 bg-b1" />

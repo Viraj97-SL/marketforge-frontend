@@ -1,0 +1,149 @@
+/* Overview page, "scroll film". Every section moves in its own way.
+   Scripts only write progress variables (--p, --open, --travel, --text);
+   the fallbacks below are the finished state, which is what visitors with
+   reduced motion or no JavaScript get. */
+
+.film { --film-dark: #0E1420; --film-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+.film h1, .film h2 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.film h1 { font-size: clamp(3.25rem, 7.4vw, 7.25rem); line-height: 0.96; }
+.film h2 { font-size: clamp(2.375rem, 4.8vw, 4.375rem); line-height: 1.02; }
+.film a:focus-visible, .film button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ── Opening screen: slow push in ───────────────────────────────── */
+.film-hero { min-height: calc(100svh - 3.5rem); /* minus the header */ overflow: hidden; background: var(--film-dark); }
+.film-hero-picture { position: absolute; inset: 0; }
+.film-hero-picture > img, .film-hero-picture > video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 60%;
+  transform: scale(calc(1.02 + 0.14 * var(--p, 0)));
+}
+.film-hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, #0E1420E6, #0E14209C 48%, #0E142040);
+}
+.film-hero .hero-accent { color: #C9C6FF; }
+.film-hero .hero-accent::after { background: #C9C6FF; }
+.film-hero a:focus-visible, .film-band a:focus-visible, .film-closing a:focus-visible, .film-pause:focus-visible { outline-color: #fff; }
+.film-pause {
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 2;
+  padding: 0.625rem 0.875rem; border-radius: 0.5rem;
+  background: #0E1420B8; color: #fff; font-size: 0.8125rem;
+}
+.film-pause:hover { background: #0E1420; }
+
+/* ── The four big pictures ──────────────────────────────────────── */
+.film-band { position: relative; height: 240svh; background: var(--film-dark); }
+.film-pin {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: flex; align-items: flex-end;
+}
+.film-picture { position: absolute; inset: 0; }
+.film-picture > img, .film-picture > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #0E1420D9); }
+.film-band-text { position: relative; z-index: 3; width: 100%; padding-bottom: 9svh; }
+.film-band-text h3 {
+  max-width: 900px; color: #fff;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 6.75rem); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance;
+}
+.film-band-text p { margin-top: 1rem; max-width: 34em; color: #E8ECF2; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
+
+/* Newspaper: columns slide away */
+.film-columns { position: absolute; inset: 0; z-index: 2; display: flex; }
+.film-columns > i { flex: 1; margin-left: -1px; background: var(--bg); transform: translateY(calc(var(--way) * var(--gone) * 101%)); }
+.film-columns > i { --way: -1; }
+.film-columns > i:nth-child(even) { --way: 1; }
+.film-columns > i:nth-child(3n + 1) { --gone: var(--open-0, 1); }
+.film-columns > i:nth-child(3n + 2) { --gone: var(--open-1, 1); }
+.film-columns > i:nth-child(3n) { --gone: var(--open-2, 1); }
+.film-band-columns .film-band-text > * {
+  clip-path: inset(0 0 calc(100% - var(--text, 1) * 110%) 0);
+  transform: translateY(calc((1 - var(--text, 1)) * 40%));
+}
+
+/* Model city: opens block by block */
+.film-blocks {
+  position: absolute; inset: 0; z-index: 2; display: grid;
+  grid-template: repeat(8, 1fr) / repeat(14, 1fr);
+}
+.film-blocks > i {
+  margin: 0 -1px -1px 0; background: var(--bg); transform-origin: 50% 100%;
+  transform: scaleY(clamp(0, 1 - (var(--open, 1) * 1.15 - var(--turn)) * 8, 1));
+}
+.film-band-blocks .film-band-text { opacity: var(--text, 1); }
+
+/* Sorting hall: travel along the belt */
+.film-band-travel .film-picture { right: auto; width: 125vw; transform: translateX(calc(var(--travel, 0) * -25vw)); }
+.film-band-travel .film-band-text > * { transform: translateX(calc((1 - var(--text, 1)) * 70vw)); }
+
+/* Road: drive forward, the heading comes from the horizon */
+.film-band-drive .film-picture > * { transform-origin: 50% 52%; transform: scale(calc(1 + var(--travel, 0) * 0.5)); }
+.film-band-drive .film-picture::after { background: linear-gradient(#0E142099, #0E1420A6 55%, #0E142066); }
+.film-band-drive .film-pin { align-items: center; }
+.film-band-drive .film-band-text {
+  padding-bottom: 38svh; text-align: center; transform-origin: 50% 62%;
+  transform: scale(calc(0.16 + var(--text, 1) * 0.84)); opacity: calc(var(--text, 1) * 1.6);
+}
+.film-band-drive .film-band-text > * { margin-inline: auto; }
+
+/* ── Dashboard: stands up ───────────────────────────────────────── */
+.film-stand { perspective: 1300px; }
+.film-stand > * {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((1 - var(--p, 1)) * 42deg)) scale(calc(0.86 + 0.14 * var(--p, 1)));
+}
+
+/* ── Six buttons: each photo opens from its own side ──────────────
+   Closed is 99.5%, not 100%: a fully clipped photo would only start to load once opened. */
+.film-wipe { position: relative; overflow: hidden; height: 300px; }
+.film-wipe > div { position: absolute; inset: 0; transition: clip-path 1s var(--film-ease); clip-path: inset(0); }
+.film-wipe img { transition: transform 0.7s var(--film-ease); }
+.group:hover .film-wipe img { transform: scale(1.045); }
+.film-wipe-left[data-wipe="closed"] > div   { clip-path: inset(0 99.5% 0 0); }
+.film-wipe-bottom[data-wipe="closed"] > div { clip-path: inset(99.5% 0 0 0); }
+.film-wipe-top[data-wipe="closed"] > div    { clip-path: inset(0 0 99.5% 0); }
+.film-wipe-right[data-wipe="closed"] > div  { clip-path: inset(0 0 0 99.5%); }
+.film-wipe-centre[data-wipe="closed"] > div { clip-path: inset(0 49.75%); }
+.film-wipe-middle[data-wipe="closed"] > div { clip-path: inset(49.75% 0); }
+
+/* ── Pipeline: lit step by step ─────────────────────────────────── */
+.film-steps .pipeline-step { opacity: calc(0.22 + 0.78 * clamp(0, var(--p, 1) * 7 - var(--step), 1)); }
+
+/* ── Built for: dealt like cards ────────────────────────────────── */
+.film-deal > * { transform: translateX(calc((1 - var(--p, 1)) * var(--side) * 104%)) rotate(calc((1 - var(--p, 1)) * var(--side) * -5deg)); }
+.film-deal > :nth-child(1) { --side: 1; }
+.film-deal > :nth-child(2) { --side: 0; position: relative; z-index: 2; }
+.film-deal > :nth-child(3) { --side: -1; }
+
+/* ── Questions: light up one at a time ──────────────────────────── */
+.film-question { opacity: calc(0.24 + 0.76 * var(--p, 1)); }
+
+/* ── Last section: opens to the full width ──────────────────────── */
+.film-closing { position: relative; background: var(--film-dark); clip-path: inset(calc((1 - var(--p, 1)) * 14%) calc((1 - var(--p, 1)) * 20%)); }
+.film-closing > img, .film-closing > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+main:has(> .film) + footer { margin-top: 0; }
+.film-closing-shade { position: absolute; inset: 0; background: linear-gradient(#0E142066, #0E142099); }
+
+@media (max-width: 1023px) {
+  .film-band { height: 200svh; }
+  .film-wipe { height: 220px; }
+  .film-band-travel .film-picture { width: 260vw; transform: translateX(calc(var(--travel, 0) * -160vw)); }
+  .film-blocks { grid-template: repeat(14, 1fr) / repeat(8, 1fr); }
+  .film-blocks > i { transform: scaleY(clamp(0, 1 - (var(--open, 1) * 1.15 - var(--turn-phone)) * 8, 1)); }
+  .film-stand > *, .film-deal > * { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-band { height: 100svh; }
+  .film-columns, .film-blocks { display: none; }
+  .film-wipe > div, .film-closing, .film-band-text > * { clip-path: none !important; }
+  .film-hero-picture > *, .film-picture, .film-picture > *, .film-band .film-band-text, .film-band .film-band-text > *,
+  .film-stand > *, .film-deal > *, .film-wipe img { transform: none !important; }
+  .film-band-travel .film-picture { width: 100%; }
+  .film-band .film-band-text, .film-question, .film-steps .pipeline-step { opacity: 1 !important; }
+}

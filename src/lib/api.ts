@@ -307,11 +307,6 @@ export interface EntryLevelUniversalSkillsData {
   matrix: UniversalSkillMatrixCell[];
 }
 
-export interface EntryLevelCompanyMixData {
-  sample_size: number;
-  mix: CompanyMixItem[];
-}
-
 export interface SnapshotHistoryWeek {
   week_start: string;
   job_count: number;
@@ -365,7 +360,6 @@ export const api = {
   research: () => get<ResearchData>("/api/v1/market/research"),
   entryLevelSkillShift: () => get<EntryLevelSkillShiftData>("/api/v1/market/entry-level/skill-shift"),
   entryLevelUniversalSkills: () => get<EntryLevelUniversalSkillsData>("/api/v1/market/entry-level/universal-skills"),
-  entryLevelCompanyMix: () => get<EntryLevelCompanyMixData>("/api/v1/market/entry-level/company-mix"),
   jobs: (opts: { role?: string; work_model?: string; visa_only?: boolean; page?: number; page_size?: number } = {}) => {
     const p = new URLSearchParams({ page: String(opts.page ?? 1), page_size: String(opts.page_size ?? 20) });
     if (opts.role && opts.role !== "all") p.set("role_category", opts.role);

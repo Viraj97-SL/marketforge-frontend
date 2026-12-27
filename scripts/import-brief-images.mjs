@@ -11,14 +11,10 @@ const MAX_WIDTH = 1920;
 const QUALITY = 50;
 
 const MAP = {
-  "Gemini_Generated_Image_q82c0rq82c0rq82c.jpg": "hero.avif",
   "Gemini_Generated_Image_xq8tk3xq8tk3xq8t.jpg": "chapter-builders.avif",
   "Gemini_Generated_Image_t76ejpt76ejpt76e.jpg": "chapter-entry.avif",
   "Gemini_Generated_Image_5qsqj15qsqj15qsq.jpg": "chapter-concentration.avif",
   "Gemini_Generated_Image_qy6kusqy6kusqy6k.jpg": "home-provenance.avif",
-  "Gemini_Generated_Image_2qet1r2qet1r2qet.jpg": "home-capabilities.avif",
-  "Gemini_Generated_Image_3e88713e88713e88.jpg": "home-pipeline.avif",
-  "Gemini_Generated_Image_m9zd26m9zd26m9zd.jpg": "home-closing.avif",
   "Gemini_Generated_Image_8ch1kn8ch1kn8ch1.jpg": "persona-seekers.avif",
   "Gemini_Generated_Image_ch1ht7ch1ht7ch1h.jpg": "persona-hiring.avif",
   "Gemini_Generated_Image_2oytqg2oytqg2oyt.jpg": "persona-research.avif",

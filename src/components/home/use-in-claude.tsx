@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
+import { ScrollProgress } from "@/components/scroll-film/scroll-progress";
 
 const CONNECTOR_URL = "https://marketforge-backend.up.railway.app/mcp";
 const PLUGIN_URL = "https://github.com/Viraj97-SL/marketforge-ai/tree/main/claude-plugin";
@@ -29,7 +30,7 @@ export function UseInClaude() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[5fr_7fr] gap-12 items-start">
         <div>
           <p className="section-label mb-3">Use it in Claude</p>
-          <h2 id="use-in-claude-heading" className="text-4xl sm:text-5xl font-bold tracking-tight text-t1 mb-5 leading-tight">
+          <h2 id="use-in-claude-heading" className="text-t1 mb-5">
             Ask for the figures in your own words
           </h2>
           <p className="text-sm text-t2 leading-relaxed mb-7 max-w-md">
@@ -69,7 +70,7 @@ export function UseInClaude() {
         <ul className="lg:pt-10 divide-y divide-b1 border-y border-b1">
           {EXAMPLES.map((question) => (
             <li key={question} className="py-6 text-lg sm:text-xl font-semibold tracking-tight text-t1 leading-snug">
-              &ldquo;{question}&rdquo;
+              <ScrollProgress className="film-question" start={0.82} distance={0.2} linear>&ldquo;{question}&rdquo;</ScrollProgress>
             </li>
           ))}
         </ul>

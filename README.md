@@ -33,6 +33,12 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 
 ## Recent Updates
 
+### 2026-12-27 — Overview as a scroll film, Market dot story
+
+- Overview: the same sections and text, with a different scroll movement for each (`components/scroll-film/`, `app/scroll-film.css`). Photos and videos are listed in one file, `film-media-list.ts`. Videos load only when they come on screen, have no sound, and can be paused from the opening screen.
+- Market: "One dot, one job advert" replaces the five-act story (`components/market-dots/`). Every sentence is written from live figures, and a step whose figures are missing is left out.
+- With reduced motion set, both pages show their finished state.
+
 ### 2026-12-26 — Maintenance release
 
 - Next.js 16 and React 19. Fonts are served from this site.
@@ -56,7 +62,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 | Route | Title | What it shows |
 |---|---|---|
 | `/` | Home | Live hero metrics (job count, top skill, median salary), feature overview, tech stack marquee, contact form |
-| `/market` | Market Overview | Weekly snapshot + real time-series chart, a 5-act graduate-reality scrollytelling narrative, and a real data-driven UK hiring-cities map |
+| `/market` | Market Overview | Weekly snapshot + real time-series chart, a dot story written from live figures, and a real data-driven UK hiring-cities map |
 | `/skills` | Skills Intelligence | Full skill demand index, role-category breakdown, trending skills (rising / declining week-on-week) |
 | `/salary` | Salary Benchmarks | Salary p25/p50/p75 by role category and experience level; London vs national comparison |
 | `/jobs` | Live Jobs | Paginated job listings with filter by role, work model (remote/hybrid/on-site), and visa sponsorship |

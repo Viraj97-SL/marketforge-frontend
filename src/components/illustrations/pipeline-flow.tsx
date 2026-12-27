@@ -103,7 +103,7 @@ export function PipelineFlow({
     <div className={`overflow-x-auto ${className}`}>
       <div className="flex items-center min-w-[760px] py-4 px-1 gap-0">
         {STEPS.map((s, i) => (
-          <div key={s.n} className="flex items-center flex-1 min-w-0">
+          <div key={s.n} className="pipeline-step flex items-center flex-1 min-w-0" style={{ "--step": i } as React.CSSProperties}>
             <div className="flex flex-col items-center flex-1 group">
               {/* Step card */}
               <div

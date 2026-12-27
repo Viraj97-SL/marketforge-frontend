@@ -38,6 +38,9 @@ jobs:
       # Each check runs even if an earlier one failed, so one run reports everything.
       - name: Type check
         run: npx tsc --noEmit
+      - name: Test the market story
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node --test scripts/ci/dot-story.test.mjs
       - name: Lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint
