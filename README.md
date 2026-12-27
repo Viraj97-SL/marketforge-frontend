@@ -3,21 +3,39 @@
 **Next.js 16 Dashboard for UK AI/ML Market Intelligence**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/deploy-Vercel-black)](https://vercel.com)
-![Recharts](https://img.shields.io/badge/Recharts-2.12-green)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-pink)
+![Recharts](https://img.shields.io/badge/Recharts-3.11-green)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-15-pink)
 
 > Live at **[www.marketforge.digital](https://www.marketforge.digital)**
+
+![The Overview page: headline, live figures and a video of London at dawn](docs/screenshots/overview.jpg)
 
 ---
 
 ## What Is This?
 
-The MarketForge frontend is a dark-mode analytics dashboard that visualises live UK AI/ML job market intelligence. It is a pure consumer of the [`marketforge-backend`](https://github.com/Viraj97-SL/marketforge-backend) REST API — no server-side data processing, no database access.
+The MarketForge frontend shows live figures about the UK AI/ML job market. It is a pure consumer of the [`marketforge-backend`](https://github.com/Viraj97-SL/marketforge-backend) REST API — no server-side data processing, no database access.
 
-The UI is built for **technical depth over aesthetics**: every data point on screen comes from real job postings scraped twice weekly by 9 autonomous AI agents.
+Every figure on screen comes from real job postings scraped twice weekly by 9 autonomous AI agents.
+
+---
+
+## Screenshots
+
+Taken from the live site on 27 December 2026.
+
+| Market: "One dot, one job advert" | Market: entry-level adverts |
+|---|---|
+| ![Dots stacked by salary, with the median at £75,000](docs/screenshots/market-pay.jpg) | ![Dots grouped by seniority, with 20 at entry level](docs/screenshots/market-first-jobs.jpg) |
+| **Overview: city model video** | **Overview: feature buttons** |
+| ![A city model with its streets lighting up](docs/screenshots/overview-map.jpg) | ![Feature buttons with photos](docs/screenshots/overview-features.jpg) |
+| **Skills: which skills appear together** | **Salary: spread of stated pay** |
+| ![Matrix of skills that appear in the same adverts](docs/screenshots/skills.jpg) | ![Salary histogram and the 26-week median](docs/screenshots/salary.jpg) |
+
+<img src="docs/screenshots/phone.jpg" alt="The Overview page on a phone" width="260">
 
 ---
 
@@ -38,6 +56,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 - Overview: the same sections and text, with a different scroll movement for each (`components/scroll-film/`, `app/scroll-film.css`). Photos and videos are listed in one file, `film-media-list.ts`. Videos load only when they come on screen, have no sound, and can be paused from the opening screen.
 - Market: "One dot, one job advert" replaces the five-act story (`components/market-dots/`). Every sentence is written from live figures, and a step whose figures are missing is left out.
 - With reduced motion set, both pages show their finished state.
+- The opening screen fits laptop and phone windows.
 
 ### 2026-12-26 — Maintenance release
 
@@ -61,7 +80,7 @@ The UI is built for **technical depth over aesthetics**: every data point on scr
 
 | Route | Title | What it shows |
 |---|---|---|
-| `/` | Home | Live hero metrics (job count, top skill, median salary), feature overview, tech stack marquee, contact form |
+| `/` | Home | Live figures (jobs, median salary, skills, visa sponsors), feature overview, tech stack marquee, contact form |
 | `/market` | Market Overview | Weekly snapshot + real time-series chart, a dot story written from live figures, and a real data-driven UK hiring-cities map |
 | `/skills` | Skills Intelligence | Full skill demand index, role-category breakdown, trending skills (rising / declining week-on-week) |
 | `/salary` | Salary Benchmarks | Salary p25/p50/p75 by role category and experience level; London vs national comparison |
@@ -114,15 +133,12 @@ Error states handled:
 | Technology | Version | Purpose |
 |---|---|---|
 | **Next.js** | 16.5 | App Router, SSR/SSG, metadata API, sitemap, robots |
-| **TypeScript** | 5.4 | Full type safety across all components and API layer |
+| **TypeScript** | 5.9 | Full type safety across all components and API layer |
 | **Tailwind CSS** | 3.4 | Utility-first styling with custom design tokens |
-| **Recharts** | 2.12 | RadarChart (ATS breakdown), BarChart (skill demand), line charts |
-| **Framer Motion** | 11 | Page transitions, staggered animations |
-| **Lucide React** | 0.469 | Icon system |
-| **SWR** | 2.2.5 | Data fetching with stale-while-revalidate |
-| **Radix UI** | — | Accessible Tabs, Select, Dialog, Tooltip, Slider primitives |
+| **Recharts** | 3.11 | RadarChart (ATS breakdown), BarChart (skill demand), line charts |
+| **Framer Motion** | 15 | Page transitions, staggered animations |
+| **Lucide React** | 0.577 | Icon system |
 | **react-fast-marquee** | 1.6.5 | Tech stack logo scroll on home page |
-| **react-intersection-observer** | 9.10 | Scroll-triggered animations |
 | **@vercel/analytics** | 2.0 | Page view + event tracking |
 | **clsx + tailwind-merge** | — | Conditional class composition |
 
@@ -130,30 +146,27 @@ Error states handled:
 
 ## Design System
 
-The UI uses a custom dark-mode token set defined in `globals.css`:
+A light theme with dark opening screens and photo bands. The tokens are in `tailwind.config.ts`; `globals.css` repeats the ones that plain CSS needs:
 
 ```css
-/* Core palette */
---bg:     #060E17    /* deepest background */
---s1:     #0A1628    /* card surface */
---s2:     #0F1E35    /* elevated surface */
---b1:     #1C2A3A    /* subtle border */
---t1:     #E2EAF4    /* primary text */
---t2:     #64748B    /* secondary text */
---t3:     #334155    /* muted text */
---accent: #00C6A7    /* teal — primary action */
---blue:   #3B82F6    /* blue — secondary */
---ok:     #22C55E    /* green — success */
---warn:   #F59E0B    /* amber — warning */
---err:    #EF4444    /* red — error */
+bg:     #F7F7FC    /* page background */
+s1:     #FFFFFF    /* card surface */
+s2:     #F0F0F8    /* secondary surface */
+b1:     #E4E4F0    /* border */
+t1:     #16162B    /* primary text */
+t2:     #4B5167    /* secondary text */
+t3:     #8E93AB    /* muted text */
+accent: #4F46E5    /* indigo: primary action */
+hero:   #141329    /* dark opening screens */
+ok / warn / err: #059669 / #D97706 / #DC2626
 ```
 
-Animation utilities in `globals.css`:
-- `animate-fade-up` — staggered card entrance
-- `animate-float` — hero data tile levitation
-- `animate-orbit-cw` / `animate-orbit-ccw` — hero orbital rings
-- `animate-pulse-slow` — ambient glow blobs
-- `animate-delay-*` — stagger timing classes
+Fonts, served from this site: Newsreader for large headings, Inter for text, Schibsted Grotesk for the dot story.
+
+Movement:
+- `components/scroll-film/` and `app/scroll-film.css`: the Overview page. Scripts write progress variables, CSS does the rest.
+- `components/market-dots/`: the dot story, drawn on a canvas.
+- With reduced motion set, both show their finished state and no video plays.
 
 ---
 
@@ -176,7 +189,7 @@ export const api = {
 };
 ```
 
-Market data endpoints use Next.js `{ next: { revalidate: 300 } }` for 5-minute ISR caching at the CDN edge.
+Requests use `cache: "no-store"`, so a page never shows figures left over from an earlier release. The backend has its own Redis cache.
 
 ---
 
@@ -216,6 +229,7 @@ marketforge-frontend/
 │   │   ├── page.tsx           # Home — hero, live metrics, feature overview, contact
 │   │   ├── layout.tsx         # Root layout — Nav, Footer, Analytics, global metadata
 │   │   ├── globals.css        # Design tokens, animations, base styles
+│   │   ├── scroll-film.css    # Overview page movement
 │   │   ├── market/            # Market overview — snapshot, skill demand, salary
 │   │   ├── skills/            # Skills intelligence — demand index, trending
 │   │   ├── salary/            # Salary benchmarks — role × level × location
@@ -233,13 +247,17 @@ marketforge-frontend/
 │   │   │   └── contact-form.tsx   # Contact / feedback form
 │   │   ├── charts/            # Recharts wrappers (bar, radar, line)
 │   │   ├── cards/             # Reusable data cards
-│   │   ├── ui/                # Primitive UI components (button, badge, etc.)
-│   │   └── market/            # Market-specific layout components
+│   │   ├── illustrations/     # UK map, skill matrix, pipeline
+│   │   ├── market-dots/       # Market page: the dot story
+│   │   ├── scroll-film/       # Overview page: photo and video bands
+│   │   └── ui/                # Shared pieces (bands, tables, badges)
 │   └── lib/
 │       ├── api.ts             # API client — all endpoints + TypeScript interfaces
 │       └── utils.ts           # Number formatters (fmtK, pct, fmt)
 ├── public/
-│   └── images/                # Hero background, OG image
+│   ├── images/                # Photos (Overview: images/film)
+│   └── videos/                # Overview background videos
+├── docs/screenshots/          # Pictures in this README
 ├── vercel.json                # Build config + security headers
 ├── next.config.js
 ├── tailwind.config.ts
@@ -299,10 +317,10 @@ The `vercel.json` sets the build command, output directory, and security respons
 
 ## Performance Notes
 
-- Market data endpoints use `revalidate: 300` (5-minute ISR) — dashboard data is always fresh without SSR on every request
+- API requests are not cached here (`no-store`); the backend's Redis cache keeps them quick
 - The CV analyser uses a client-side `AbortController` with a 90-second timeout to handle Railway cold-start latency gracefully
-- Hero page fetches `health` and `snapshot` at server render time — no loading spinners on first paint for the key metrics
-- Framer Motion animations are scoped to entrance only — no continuous re-renders
+- The Overview page fetches its figures at server render time — no loading spinners on first paint for the key metrics
+- Background videos load only when they come on screen (about 4 MB in total)
 
 ---
 
